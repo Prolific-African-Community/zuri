@@ -243,6 +243,10 @@ export type BillingCompany = Prisma.BillingCompanyModel
  */
 export type BillingCustomer = Prisma.BillingCustomerModel
 /**
+ * Model AccessUser
+ */
+export type AccessUser = Prisma.AccessUserModel
+/**
  * Model BillingDocument
  * 
  */

@@ -73,12 +73,15 @@ function NavRow({
   );
 }
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+function NavList({ admin, billing, onNavigate }: { admin: boolean; billing: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
+  const groups = admin ? navigation : navigation
+    .map((group) => ({ ...group, items: group.items.filter((item) => billing && item.href === "/dashboard/billing") }))
+    .filter((group) => group.items.length);
 
   return (
     <nav className="flex flex-col gap-6">
-      {navigation.map((group, index) => (
+      {groups.map((group, index) => (
         <div key={group.label ?? index}>
           {group.label ? (
             <p className="type-label mb-2 px-2.5 text-ink-4">{group.label}</p>
@@ -119,7 +122,7 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-export function DashboardSidebar() {
+export function DashboardSidebar({ admin, billing }: { admin: boolean; billing: boolean }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -163,7 +166,7 @@ export function DashboardSidebar() {
             id="zuri-mobile-nav"
             className="absolute inset-x-0 top-[57px] max-h-[calc(100svh-57px)] animate-rise overflow-y-auto border-b border-line bg-canvas px-4 pt-4 pb-6 shadow-[0_24px_64px_-24px_rgba(12,12,17,0.28)]"
           >
-            <NavList onNavigate={() => setOpen(false)} />
+            <NavList admin={admin} billing={billing} onNavigate={() => setOpen(false)} />
             <form action={logout} className="mt-4 border-t border-line pt-4">
               <button
                 type="submit"
@@ -185,7 +188,7 @@ export function DashboardSidebar() {
           <ZuriLogo size={26} tagline="Growth OS" priority />
         </Link>
         <div className="mt-9 min-h-0 flex-1 overflow-y-auto">
-          <NavList />
+          <NavList admin={admin} billing={billing} />
         </div>
         <form action={logout} className="mt-4 border-t border-line pt-4">
           <button

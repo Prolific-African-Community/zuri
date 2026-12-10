@@ -435,6 +435,7 @@ export const ModelName = {
   SalesResearchRun: 'SalesResearchRun',
   BillingCompany: 'BillingCompany',
   BillingCustomer: 'BillingCustomer',
+  AccessUser: 'AccessUser',
   BillingDocument: 'BillingDocument'
 } as const
 
@@ -451,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "workspace" | "brand" | "brandProfile" | "audience" | "voiceRule" | "goldenExample" | "observation" | "competitor" | "marketSignal" | "opportunity" | "contentAsset" | "articleDraft" | "articlePublication" | "articleImageAsset" | "metaCreative" | "visualAsset" | "websitePage" | "keyword" | "serpCompetitor" | "seoBrief" | "growthWeekPlan" | "growthWeekItem" | "actionMeasurement" | "proposedAction" | "googleConnection" | "searchConsoleSync" | "searchConsoleRow" | "adsSync" | "adsRow" | "salesCampaign" | "prospect" | "prospectEvidence" | "prospectContact" | "prospectInteraction" | "prospectIntelligence" | "salesResearchRun" | "billingCompany" | "billingCustomer" | "billingDocument"
+    modelProps: "workspace" | "brand" | "brandProfile" | "audience" | "voiceRule" | "goldenExample" | "observation" | "competitor" | "marketSignal" | "opportunity" | "contentAsset" | "articleDraft" | "articlePublication" | "articleImageAsset" | "metaCreative" | "visualAsset" | "websitePage" | "keyword" | "serpCompetitor" | "seoBrief" | "growthWeekPlan" | "growthWeekItem" | "actionMeasurement" | "proposedAction" | "googleConnection" | "searchConsoleSync" | "searchConsoleRow" | "adsSync" | "adsRow" | "salesCampaign" | "prospect" | "prospectEvidence" | "prospectContact" | "prospectInteraction" | "prospectIntelligence" | "salesResearchRun" | "billingCompany" | "billingCustomer" | "accessUser" | "billingDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3267,6 +3268,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AccessUser: {
+      payload: Prisma.$AccessUserPayload<ExtArgs>
+      fields: Prisma.AccessUserFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccessUserFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccessUserFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>
+        }
+        findFirst: {
+          args: Prisma.AccessUserFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccessUserFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>
+        }
+        findMany: {
+          args: Prisma.AccessUserFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>[]
+        }
+        create: {
+          args: Prisma.AccessUserCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>
+        }
+        createMany: {
+          args: Prisma.AccessUserCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccessUserCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>[]
+        }
+        delete: {
+          args: Prisma.AccessUserDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>
+        }
+        update: {
+          args: Prisma.AccessUserUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccessUserDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccessUserUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccessUserUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccessUserUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccessUserPayload>
+        }
+        aggregate: {
+          args: Prisma.AccessUserAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccessUser>
+        }
+        groupBy: {
+          args: Prisma.AccessUserGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccessUserGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccessUserCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccessUserCountAggregateOutputType> | number
+        }
+      }
+    }
     BillingDocument: {
       payload: Prisma.$BillingDocumentPayload<ExtArgs>
       fields: Prisma.BillingDocumentFieldRefs
@@ -4127,6 +4202,8 @@ export type BillingCompanyScalarFieldEnum = (typeof BillingCompanyScalarFieldEnu
 export const BillingCustomerScalarFieldEnum = {
   id: 'id',
   workspaceId: 'workspaceId',
+  companyId: 'companyId',
+  brandId: 'brandId',
   name: 'name',
   details: 'details',
   createdAt: 'createdAt',
@@ -4134,6 +4211,26 @@ export const BillingCustomerScalarFieldEnum = {
 } as const
 
 export type BillingCustomerScalarFieldEnum = (typeof BillingCustomerScalarFieldEnum)[keyof typeof BillingCustomerScalarFieldEnum]
+
+
+export const AccessUserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  admin: 'admin',
+  companyIds: 'companyIds',
+  brandIds: 'brandIds',
+  modules: 'modules',
+  expiresAt: 'expiresAt',
+  disabledAt: 'disabledAt',
+  activatedAt: 'activatedAt',
+  sessionVersion: 'sessionVersion',
+  challengeHash: 'challengeHash',
+  challengeUntil: 'challengeUntil',
+  challengeSentAt: 'challengeSentAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AccessUserScalarFieldEnum = (typeof AccessUserScalarFieldEnum)[keyof typeof AccessUserScalarFieldEnum]
 
 
 export const BillingDocumentScalarFieldEnum = {
@@ -5024,6 +5121,7 @@ export type GlobalOmitConfig = {
   salesResearchRun?: Prisma.SalesResearchRunOmit
   billingCompany?: Prisma.BillingCompanyOmit
   billingCustomer?: Prisma.BillingCustomerOmit
+  accessUser?: Prisma.AccessUserOmit
   billingDocument?: Prisma.BillingDocumentOmit
 }
 

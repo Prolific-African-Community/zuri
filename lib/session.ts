@@ -1,15 +1,23 @@
-import { SESSION_COOKIE, authConfigured, isValidSessionToken } from "@/lib/auth";
+import { authConfigured, SESSION_COOKIE } from "@/lib/auth";
+import { resolveSession } from "@/lib/access-accounts";
+import { cache } from "react";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
-/**
- * Server-side guard for Server Actions. `proxy.ts` already blocks unauthenticated
- * requests to /dashboard; this is the second lock, so an action can never run
- * without a session even if it is reached some other way.
- */
-export async function requireSession() {
+export const currentSession = cache(async () =>
+  resolveSession((await cookies()).get(SESSION_COOKIE)?.value),
+);
+
+export async function requireIdentity() {
   if (!authConfigured()) redirect("/login?error=config");
+  const session = await currentSession();
+  if (!session) redirect("/login");
+  return session;
+}
 
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!(await isValidSessionToken(token))) redirect("/login");
+// Existing modules use this guard and remain administrator-only.
+export async function requireSession() {
+  const session = await requireIdentity();
+  if (!session.admin) notFound();
+  return session;
 }

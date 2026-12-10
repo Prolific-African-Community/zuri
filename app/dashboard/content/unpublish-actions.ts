@@ -266,6 +266,7 @@ export async function unpublishArticle(
  * `archivedAt` / `ContentAsset.status` are deliberately left untouched.
  */
 export async function finalizeUnpublish(assetId: string) {
+  await requireSession();
   const prisma = getPrisma();
   const asset = await prisma.contentAsset.findUnique({
     where: { id: assetId },

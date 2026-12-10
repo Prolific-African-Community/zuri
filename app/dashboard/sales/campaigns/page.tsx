@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { archiveCampaign, createCampaign, restoreCampaign } from "@/app/dashboard/sales/actions";
 import { CampaignFields } from "@/components/sales/campaign-fields";
 import { SalesNav } from "@/components/sales/sales-ui";
@@ -27,6 +28,7 @@ function Count({ label, value }: { label: string; value: number }) {
 export default async function CampaignsPage({
   searchParams,
 }: PageProps<"/dashboard/sales/campaigns">) {
+  await requireSession();
   const params = await searchParams;
   const showArchived = params.archived === "1";
   const prisma = getPrisma();

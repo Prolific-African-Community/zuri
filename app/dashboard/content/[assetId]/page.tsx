@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import {
   approveContentAsset,
   archiveContentAsset,
@@ -33,6 +34,7 @@ export const dynamic = "force-dynamic";
 export default async function ContentAssetPage({
   params,
 }: PageProps<"/dashboard/content/[assetId]">) {
+  await requireSession();
   const { assetId } = await params;
   const asset = await getPrisma().contentAsset.findUnique({
     where: { id: assetId },

@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import {
   archiveCampaign,
   createProspect,
@@ -42,6 +43,7 @@ export const maxDuration = 300;
 export default async function CampaignPage({
   params,
 }: PageProps<"/dashboard/sales/campaigns/[id]">) {
+  await requireSession();
   const { id } = await params;
 
   const campaign = await getPrisma().salesCampaign.findUnique({

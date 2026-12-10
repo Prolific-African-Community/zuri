@@ -1,4 +1,4 @@
-import { SESSION_COOKIE, authConfigured, isValidSessionToken } from "@/lib/auth";
+import { SESSION_COOKIE, authConfigured, readSessionToken } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
@@ -13,7 +13,15 @@ export async function proxy(request: NextRequest) {
   }
 
   const token = request.cookies.get(SESSION_COOKIE)?.value;
-  if (await isValidSessionToken(token)) return NextResponse.next();
+  const session = await readSessionToken(token);
+  if (session) {
+    const path = request.nextUrl.pathname;
+    if (session.admin || path === "/dashboard/billing" || path.startsWith("/dashboard/billing/"))
+      return NextResponse.next();
+    if (path === "/dashboard" && request.method === "GET")
+      return NextResponse.redirect(new URL("/dashboard/billing", request.url));
+    return new NextResponse("Forbidden", { status: 403 });
+  }
 
   if (request.method !== "GET") {
     return new NextResponse("Unauthorized", { status: 401 });
@@ -25,5 +33,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/google/:path*"],
+  matcher: ["/dashboard/:path*", "/api/:path*"],
 };

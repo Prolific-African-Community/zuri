@@ -1,4 +1,5 @@
 import { billingWorkspace } from "@/lib/billing/access";
+import { brandWhere, companyWhere, customerWhere, documentWhere } from "@/lib/billing/scope";
 import { getPrisma } from "@/lib/prisma";
 import {
   parseCompany,
@@ -15,20 +16,20 @@ export async function BillingEditorPage({ id }: { id?: string }) {
   const db = getPrisma();
   const [companies, brands, customers, document] = await Promise.all([
     db.billingCompany.findMany({
-      where: { workspaceId: w.id },
+      where: companyWhere(w),
       orderBy: { name: "asc" },
     }),
     db.brand.findMany({
-      where: { workspaceId: w.id },
+      where: brandWhere(w),
       select: { id: true, name: true },
       orderBy: { name: "asc" },
     }),
     db.billingCustomer.findMany({
-      where: { workspaceId: w.id },
+      where: customerWhere(w),
       orderBy: { name: "asc" },
     }),
     id
-      ? db.billingDocument.findFirst({ where: { id, workspaceId: w.id } })
+      ? db.billingDocument.findFirst({ where: { id, AND: documentWhere(w) } })
       : null,
   ]);
   if (id && !document) notFound();
@@ -47,12 +48,12 @@ export async function BillingEditorPage({ id }: { id?: string }) {
             action={
               <ButtonLink
                 href={
-                  !companies.length
+                  !w.companyIds && !companies.length
                     ? "/dashboard/billing/companies"
-                    : "/dashboard/brands"
+                    : !w.companyIds ? "/dashboard/brands" : "/dashboard/billing"
                 }
               >
-                Configurer
+                {w.companyIds ? "Retour aux documents" : "Configurer"}
               </ButtonLink>
             }
           />
@@ -62,7 +63,7 @@ export async function BillingEditorPage({ id }: { id?: string }) {
   const today = new Date().toISOString().slice(0, 10);
   const profile = parseCompany(companies[0].profile);
   const initial: Draft = document
-    ? parseDraft(document.payload)
+    ? { ...parseDraft(document.payload), companyId: document.companyId, brandId: document.brandId }
     : {
         type: "INVOICE",
         brandId: brands[0].id,
@@ -118,6 +119,8 @@ export async function BillingEditorPage({ id }: { id?: string }) {
         customers={customers.map((c) => ({
           id: c.id,
           name: c.name,
+          companyId: c.companyId,
+          brandId: c.brandId,
           details: parseParty(c.details),
         }))}
         initial={initial}

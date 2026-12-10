@@ -7,12 +7,14 @@ import {
   nextStatus,
   parseCompany,
   parseDraft,
+  parseParty,
   requireValue,
   validateTax,
   type Snapshot,
   BillingError,
 } from "./domain";
 import { renderPdf } from "./pdf";
+import { billingScope, brandWhere, checkBrand, checkCompany, companyWhere, documentWhere, type BillingScope } from "./scope";
 
 type Tx = Prisma.TransactionClient;
 const json = (v: unknown) =>
@@ -52,22 +54,23 @@ export async function transaction<T>(fn: (tx: Tx) => Promise<T>) {
     }
   }
 }
-async function documentLock(tx: Tx, id: string, workspaceId: string) {
+async function documentLock(tx: Tx, id: string, scope: BillingScope) {
+  const workspaceId = scope.id;
   await tx.$queryRaw`SELECT id FROM "BillingDocument" WHERE id=${id} AND "workspaceId"=${workspaceId} FOR UPDATE`;
   const doc = await tx.billingDocument.findFirst({
-    where: { id, workspaceId },
+    where: { id, AND: documentWhere(scope) },
   });
   requireValue(doc, "Document introuvable.");
   return doc;
 }
 async function context(
   tx: Tx,
-  workspaceId: string,
+  scope: BillingScope,
   d: ReturnType<typeof parseDraft>,
 ) {
   const [company, brand] = await Promise.all([
-    tx.billingCompany.findFirst({ where: { id: d.companyId, workspaceId } }),
-    tx.brand.findFirst({ where: { id: d.brandId, workspaceId } }),
+    tx.billingCompany.findFirst({ where: { id: d.companyId, AND: companyWhere(scope) } }),
+    tx.brand.findFirst({ where: { id: d.brandId, AND: brandWhere(scope) } }),
   ]);
   requireValue(
     company && brand,
@@ -78,16 +81,18 @@ async function context(
   return { company, brand, profile };
 }
 export async function saveDraft(
-  workspaceId: string,
+  access: string | BillingScope,
   input: unknown,
   id?: string,
   revision?: number,
 ) {
+  const scope = billingScope(access);
+  const workspaceId = scope.id;
   const d = parseDraft(input);
   return transaction(async (tx) => {
-    const { company } = await context(tx, workspaceId, d);
+    const { company } = await context(tx, scope, d);
     if (id) {
-      const old = await documentLock(tx, id, workspaceId);
+      const old = await documentLock(tx, id, scope);
       requireValue(
         canEdit(old.type, old.status),
         "Cette facture émise est verrouillée.",
@@ -134,19 +139,20 @@ export async function saveDraft(
   });
 }
 export async function issueDocument(
-  workspaceId: string,
+  access: string | BillingScope,
   id: string,
   revision: number,
 ) {
+  const scope = billingScope(access);
   return transaction(async (tx) => {
-    const doc = await documentLock(tx, id, workspaceId);
+    const doc = await documentLock(tx, id, scope);
     requireValue(
       doc.status === "DRAFT" && doc.revision === revision,
       "Document déjà émis ou modifié. Rechargez la page.",
     );
-    const d = parseDraft(doc.payload);
-    await tx.$queryRaw`SELECT id FROM "BillingCompany" WHERE id=${d.companyId} AND "workspaceId"=${workspaceId} FOR UPDATE`;
-    const { company, brand, profile } = await context(tx, workspaceId, d);
+    const d = parseDraft({ ...parseDraft(doc.payload), brandId: doc.brandId, companyId: doc.companyId });
+    await tx.$queryRaw`SELECT id FROM "BillingCompany" WHERE id=${d.companyId} AND "workspaceId"=${scope.id} FOR UPDATE`;
+    const { company, brand, profile } = await context(tx, scope, d);
     const last = await tx.billingDocument.findFirst({
       where: { companyId: company.id, type: d.type, issuedAt: { not: null } },
       orderBy: { issueDate: "desc" },
@@ -187,25 +193,27 @@ export async function issueDocument(
   });
 }
 export async function copyDocument(
-  workspaceId: string,
+  access: string | BillingScope,
   id: string,
   convert: boolean,
 ) {
+  const scope = billingScope(access);
+  const workspaceId = scope.id;
   return transaction(async (tx) => {
-    const source = await documentLock(tx, id, workspaceId);
+    const source = await documentLock(tx, id, scope);
     if (convert) {
       requireValue(
         source.type === "QUOTE" && source.status === "ACCEPTED",
         "Seul un devis accepté peut être converti.",
       );
       const existing = await tx.billingDocument.findFirst({
-        where: { sourceQuoteId: id, workspaceId },
+        where: { sourceQuoteId: id, AND: documentWhere(scope) },
       });
       if (existing) return existing;
     }
-    const draft = parseDraft(source.payload);
+    const draft = parseDraft({ ...parseDraft(source.payload), brandId: source.brandId, companyId: source.companyId });
     const d = convert ? conversionDraft(draft) : draft;
-    await context(tx, workspaceId, d);
+    await context(tx, scope, d);
     // A write on the locked quote forces concurrent Serializable snapshots to
     // retry, so the second conversion observes and returns the first invoice.
     if (convert)
@@ -228,13 +236,14 @@ export async function copyDocument(
   });
 }
 export async function changeStatus(
-  workspaceId: string,
+  access: string | BillingScope,
   id: string,
   target: string,
   revision: number,
 ) {
+  const scope = billingScope(access);
   return transaction(async (tx) => {
-    const doc = await documentLock(tx, id, workspaceId);
+    const doc = await documentLock(tx, id, scope);
     requireValue(
       doc.revision === revision,
       "Le document a changé. Rechargez la page.",
@@ -248,15 +257,16 @@ export async function changeStatus(
     });
   });
 }
-export async function previewDocument(workspaceId: string, id: string) {
+export async function previewDocument(access: string | BillingScope, id: string) {
+  const scope = billingScope(access);
   const db = getPrisma();
   const doc = await db.billingDocument.findFirst({
-    where: { id, workspaceId },
+    where: { id, AND: documentWhere(scope) },
   });
   requireValue(doc, "Document introuvable.");
   if (doc.pdfBytes && doc.status !== "DRAFT") return Buffer.from(doc.pdfBytes);
-  const d = parseDraft(doc.payload);
-  const { profile, brand, company } = await context(db, workspaceId, d);
+  const d = parseDraft({ ...parseDraft(doc.payload), brandId: doc.brandId, companyId: doc.companyId });
+  const { profile, brand, company } = await context(db, scope, d);
   return renderPdf(
     {
       version: 1,
@@ -290,12 +300,14 @@ function validateExistingCompany(
   );
 }
 export async function validateCompanyWrite(
-  workspaceId: string,
+  access: string | BillingScope,
   input: unknown,
   prefix: string,
   id?: string,
   revision?: number,
 ) {
+  const scope = billingScope(access);
+  checkCompany(scope, id);
   const profile = parseCompany(input);
   requireValue(
     /^[A-Z0-9]{1,12}$/.test(prefix),
@@ -304,7 +316,7 @@ export async function validateCompanyWrite(
   if (id)
     validateExistingCompany(
       await getPrisma().billingCompany.findFirst({
-        where: { id, workspaceId },
+        where: { id, AND: companyWhere(scope) },
       }),
       prefix,
       revision,
@@ -312,12 +324,14 @@ export async function validateCompanyWrite(
   return profile;
 }
 export async function saveCompany(
-  workspaceId: string,
+  access: string | BillingScope,
   input: unknown,
   prefix: string,
   id?: string,
   revision?: number,
 ) {
+  const scope = billingScope(access);
+  checkCompany(scope, id);
   const profile = parseCompany(input);
   requireValue(
     /^[A-Z0-9]{1,12}$/.test(prefix),
@@ -325,9 +339,9 @@ export async function saveCompany(
   );
   return transaction(async (tx) => {
     if (id) {
-      await tx.$queryRaw`SELECT id FROM "BillingCompany" WHERE id=${id} AND "workspaceId"=${workspaceId} FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM "BillingCompany" WHERE id=${id} AND "workspaceId"=${scope.id} FOR UPDATE`;
       const old = await tx.billingCompany.findFirst({
-        where: { id, workspaceId },
+        where: { id, AND: companyWhere(scope) },
       });
       validateExistingCompany(old, prefix, revision);
       return tx.billingCompany.update({
@@ -341,10 +355,25 @@ export async function saveCompany(
       });
     }
     return tx.billingCompany.create({
-      data: { workspaceId, name: profile.name, profile: json(profile), prefix },
+      data: { workspaceId: scope.id, name: profile.name, profile: json(profile), prefix },
     });
   });
 }
+export async function saveCustomer(scope: BillingScope, input: unknown, companyId: string, brandId: string) {
+  checkCompany(scope, companyId);
+  checkBrand(scope, brandId);
+  const details = parseParty(input);
+  const db = getPrisma();
+  const [company, brand] = await Promise.all([
+    db.billingCompany.findFirst({ where: { id: companyId, AND: companyWhere(scope) }, select: { id: true } }),
+    db.brand.findFirst({ where: { id: brandId, AND: brandWhere(scope) }, select: { id: true } }),
+  ]);
+  requireValue(company && brand, "Société ou marque inaccessible.");
+  return db.billingCustomer.create({
+    data: { workspaceId: scope.id, companyId, brandId, name: details.name, details },
+  });
+}
+
 export function safeError(e: unknown) {
   return e instanceof BillingError
     ? e.message

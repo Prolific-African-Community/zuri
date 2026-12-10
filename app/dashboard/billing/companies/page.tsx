@@ -4,6 +4,8 @@ import { parseCompany } from "@/lib/billing/domain";
 import { Page, PageHeader, Section } from "@/components/ui/layout";
 import { ButtonLink } from "@/components/ui/button";
 import { CompanyEditor } from "@/components/billing/company-editor";
+import { companyWhere } from "@/lib/billing/scope";
+import { notFound } from "next/navigation";
 export const dynamic = "force-dynamic";
 export default async function CompaniesPage({
   searchParams,
@@ -13,10 +15,11 @@ export default async function CompaniesPage({
   const w = await billingWorkspace();
   const p = await searchParams;
   const companies = await getPrisma().billingCompany.findMany({
-    where: { workspaceId: w.id },
+    where: companyWhere(w),
     orderBy: { name: "asc" },
   });
-  const company = companies.find((c) => c.id === p.company);
+  const company = p.company ? companies.find((c) => c.id === p.company) : w.companyIds ? companies[0] : undefined;
+  if (p.company && !company) notFound();
   return (
     <Page>
       <PageHeader
@@ -40,18 +43,18 @@ export default async function CompaniesPage({
               {c.name}
             </ButtonLink>
           ))}
-          <ButtonLink href="/dashboard/billing/companies" variant="ghost">
+          {!w.companyIds && <ButtonLink href="/dashboard/billing/companies" variant="ghost">
             Nouvelle société
-          </ButtonLink>
+          </ButtonLink>}
         </div>
       </Section>
-      <CompanyEditor
+      {(!w.companyIds || company) && <CompanyEditor
         key={company?.id ?? "new"}
         initial={company ? parseCompany(company.profile) : undefined}
         id={company?.id}
         revision={company?.revision}
         prefix={company?.prefix}
-      />
+      />}
     </Page>
   );
 }

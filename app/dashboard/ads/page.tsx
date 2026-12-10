@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { ProposeAdsActions } from "@/components/ads/ads-execution";
 import { AdsRecommendations } from "@/components/ads/ads-recommendations";
 import { SyncAds } from "@/components/ads/sync-ads";
@@ -72,6 +73,7 @@ function MetricLine({ row }: { row: AdsRowLike }) {
 export default async function AdsPage({
   searchParams,
 }: PageProps<"/dashboard/ads">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 

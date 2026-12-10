@@ -366,6 +366,7 @@ export type BrandWhereInput = {
   salesCampaigns?: Prisma.SalesCampaignListRelationFilter
   prospects?: Prisma.ProspectListRelationFilter
   billingDocuments?: Prisma.BillingDocumentListRelationFilter
+  billingCustomers?: Prisma.BillingCustomerListRelationFilter
 }
 
 export type BrandOrderByWithRelationInput = {
@@ -418,6 +419,7 @@ export type BrandOrderByWithRelationInput = {
   salesCampaigns?: Prisma.SalesCampaignOrderByRelationAggregateInput
   prospects?: Prisma.ProspectOrderByRelationAggregateInput
   billingDocuments?: Prisma.BillingDocumentOrderByRelationAggregateInput
+  billingCustomers?: Prisma.BillingCustomerOrderByRelationAggregateInput
 }
 
 export type BrandWhereUniqueInput = Prisma.AtLeast<{
@@ -475,6 +477,7 @@ export type BrandWhereUniqueInput = Prisma.AtLeast<{
   salesCampaigns?: Prisma.SalesCampaignListRelationFilter
   prospects?: Prisma.ProspectListRelationFilter
   billingDocuments?: Prisma.BillingDocumentListRelationFilter
+  billingCustomers?: Prisma.BillingCustomerListRelationFilter
 }, "id" | "id_workspaceId" | "workspaceId_slug">
 
 export type BrandOrderByWithAggregationInput = {
@@ -588,6 +591,7 @@ export type BrandCreateInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateInput = {
@@ -639,6 +643,7 @@ export type BrandUncheckedCreateInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUpdateInput = {
@@ -690,6 +695,7 @@ export type BrandUpdateInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateInput = {
@@ -741,6 +747,7 @@ export type BrandUncheckedUpdateInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateManyInput = {
@@ -933,6 +940,11 @@ export type BrandMinOrderByAggregateInput = {
 export type BrandScalarRelationFilter = {
   is?: Prisma.BrandWhereInput
   isNot?: Prisma.BrandWhereInput
+}
+
+export type BrandNullableScalarRelationFilter = {
+  is?: Prisma.BrandWhereInput | null
+  isNot?: Prisma.BrandWhereInput | null
 }
 
 export type BrandCreateNestedManyWithoutWorkspaceInput = {
@@ -1305,6 +1317,22 @@ export type BrandUpdateOneRequiredWithoutProspectsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BrandUpdateToOneWithWhereWithoutProspectsInput, Prisma.BrandUpdateWithoutProspectsInput>, Prisma.BrandUncheckedUpdateWithoutProspectsInput>
 }
 
+export type BrandCreateNestedOneWithoutBillingCustomersInput = {
+  create?: Prisma.XOR<Prisma.BrandCreateWithoutBillingCustomersInput, Prisma.BrandUncheckedCreateWithoutBillingCustomersInput>
+  connectOrCreate?: Prisma.BrandCreateOrConnectWithoutBillingCustomersInput
+  connect?: Prisma.BrandWhereUniqueInput
+}
+
+export type BrandUpdateOneWithoutBillingCustomersNestedInput = {
+  create?: Prisma.XOR<Prisma.BrandCreateWithoutBillingCustomersInput, Prisma.BrandUncheckedCreateWithoutBillingCustomersInput>
+  connectOrCreate?: Prisma.BrandCreateOrConnectWithoutBillingCustomersInput
+  upsert?: Prisma.BrandUpsertWithoutBillingCustomersInput
+  disconnect?: Prisma.BrandWhereInput | boolean
+  delete?: Prisma.BrandWhereInput | boolean
+  connect?: Prisma.BrandWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BrandUpdateToOneWithWhereWithoutBillingCustomersInput, Prisma.BrandUpdateWithoutBillingCustomersInput>, Prisma.BrandUncheckedUpdateWithoutBillingCustomersInput>
+}
+
 export type BrandCreateNestedOneWithoutBillingDocumentsInput = {
   create?: Prisma.XOR<Prisma.BrandCreateWithoutBillingDocumentsInput, Prisma.BrandUncheckedCreateWithoutBillingDocumentsInput>
   connectOrCreate?: Prisma.BrandCreateOrConnectWithoutBillingDocumentsInput
@@ -1367,6 +1395,7 @@ export type BrandCreateWithoutWorkspaceInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutWorkspaceInput = {
@@ -1417,6 +1446,7 @@ export type BrandUncheckedCreateWithoutWorkspaceInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutWorkspaceInput = {
@@ -1524,6 +1554,7 @@ export type BrandCreateWithoutProfileInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutProfileInput = {
@@ -1574,6 +1605,7 @@ export type BrandUncheckedCreateWithoutProfileInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutProfileInput = {
@@ -1640,6 +1672,7 @@ export type BrandUpdateWithoutProfileInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutProfileInput = {
@@ -1690,6 +1723,7 @@ export type BrandUncheckedUpdateWithoutProfileInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutAudiencesInput = {
@@ -1740,6 +1774,7 @@ export type BrandCreateWithoutAudiencesInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutAudiencesInput = {
@@ -1790,6 +1825,7 @@ export type BrandUncheckedCreateWithoutAudiencesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutAudiencesInput = {
@@ -1856,6 +1892,7 @@ export type BrandUpdateWithoutAudiencesInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutAudiencesInput = {
@@ -1906,6 +1943,7 @@ export type BrandUncheckedUpdateWithoutAudiencesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutVoiceRulesInput = {
@@ -1956,6 +1994,7 @@ export type BrandCreateWithoutVoiceRulesInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutVoiceRulesInput = {
@@ -2006,6 +2045,7 @@ export type BrandUncheckedCreateWithoutVoiceRulesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutVoiceRulesInput = {
@@ -2072,6 +2112,7 @@ export type BrandUpdateWithoutVoiceRulesInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutVoiceRulesInput = {
@@ -2122,6 +2163,7 @@ export type BrandUncheckedUpdateWithoutVoiceRulesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutGoldenExamplesInput = {
@@ -2172,6 +2214,7 @@ export type BrandCreateWithoutGoldenExamplesInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutGoldenExamplesInput = {
@@ -2222,6 +2265,7 @@ export type BrandUncheckedCreateWithoutGoldenExamplesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutGoldenExamplesInput = {
@@ -2288,6 +2332,7 @@ export type BrandUpdateWithoutGoldenExamplesInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutGoldenExamplesInput = {
@@ -2338,6 +2383,7 @@ export type BrandUncheckedUpdateWithoutGoldenExamplesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutObservationsInput = {
@@ -2388,6 +2434,7 @@ export type BrandCreateWithoutObservationsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutObservationsInput = {
@@ -2438,6 +2485,7 @@ export type BrandUncheckedCreateWithoutObservationsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutObservationsInput = {
@@ -2504,6 +2552,7 @@ export type BrandUpdateWithoutObservationsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutObservationsInput = {
@@ -2554,6 +2603,7 @@ export type BrandUncheckedUpdateWithoutObservationsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutCompetitorsInput = {
@@ -2604,6 +2654,7 @@ export type BrandCreateWithoutCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutCompetitorsInput = {
@@ -2654,6 +2705,7 @@ export type BrandUncheckedCreateWithoutCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutCompetitorsInput = {
@@ -2720,6 +2772,7 @@ export type BrandUpdateWithoutCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutCompetitorsInput = {
@@ -2770,6 +2823,7 @@ export type BrandUncheckedUpdateWithoutCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutMarketSignalsInput = {
@@ -2820,6 +2874,7 @@ export type BrandCreateWithoutMarketSignalsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutMarketSignalsInput = {
@@ -2870,6 +2925,7 @@ export type BrandUncheckedCreateWithoutMarketSignalsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutMarketSignalsInput = {
@@ -2936,6 +2992,7 @@ export type BrandUpdateWithoutMarketSignalsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutMarketSignalsInput = {
@@ -2986,6 +3043,7 @@ export type BrandUncheckedUpdateWithoutMarketSignalsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutOpportunitiesInput = {
@@ -3036,6 +3094,7 @@ export type BrandCreateWithoutOpportunitiesInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutOpportunitiesInput = {
@@ -3086,6 +3145,7 @@ export type BrandUncheckedCreateWithoutOpportunitiesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutOpportunitiesInput = {
@@ -3152,6 +3212,7 @@ export type BrandUpdateWithoutOpportunitiesInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutOpportunitiesInput = {
@@ -3202,6 +3263,7 @@ export type BrandUncheckedUpdateWithoutOpportunitiesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutContentAssetsInput = {
@@ -3252,6 +3314,7 @@ export type BrandCreateWithoutContentAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutContentAssetsInput = {
@@ -3302,6 +3365,7 @@ export type BrandUncheckedCreateWithoutContentAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutContentAssetsInput = {
@@ -3368,6 +3432,7 @@ export type BrandUpdateWithoutContentAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutContentAssetsInput = {
@@ -3418,6 +3483,7 @@ export type BrandUncheckedUpdateWithoutContentAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutVisualAssetsInput = {
@@ -3468,6 +3534,7 @@ export type BrandCreateWithoutVisualAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutVisualAssetsInput = {
@@ -3518,6 +3585,7 @@ export type BrandUncheckedCreateWithoutVisualAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutVisualAssetsInput = {
@@ -3584,6 +3652,7 @@ export type BrandUpdateWithoutVisualAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutVisualAssetsInput = {
@@ -3634,6 +3703,7 @@ export type BrandUncheckedUpdateWithoutVisualAssetsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutWebsitePagesInput = {
@@ -3684,6 +3754,7 @@ export type BrandCreateWithoutWebsitePagesInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutWebsitePagesInput = {
@@ -3734,6 +3805,7 @@ export type BrandUncheckedCreateWithoutWebsitePagesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutWebsitePagesInput = {
@@ -3800,6 +3872,7 @@ export type BrandUpdateWithoutWebsitePagesInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutWebsitePagesInput = {
@@ -3850,6 +3923,7 @@ export type BrandUncheckedUpdateWithoutWebsitePagesInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutKeywordsInput = {
@@ -3900,6 +3974,7 @@ export type BrandCreateWithoutKeywordsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutKeywordsInput = {
@@ -3950,6 +4025,7 @@ export type BrandUncheckedCreateWithoutKeywordsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutKeywordsInput = {
@@ -4016,6 +4092,7 @@ export type BrandUpdateWithoutKeywordsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutKeywordsInput = {
@@ -4066,6 +4143,7 @@ export type BrandUncheckedUpdateWithoutKeywordsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutSerpCompetitorsInput = {
@@ -4116,6 +4194,7 @@ export type BrandCreateWithoutSerpCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutSerpCompetitorsInput = {
@@ -4166,6 +4245,7 @@ export type BrandUncheckedCreateWithoutSerpCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutSerpCompetitorsInput = {
@@ -4232,6 +4312,7 @@ export type BrandUpdateWithoutSerpCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutSerpCompetitorsInput = {
@@ -4282,6 +4363,7 @@ export type BrandUncheckedUpdateWithoutSerpCompetitorsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutSeoBriefsInput = {
@@ -4332,6 +4414,7 @@ export type BrandCreateWithoutSeoBriefsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutSeoBriefsInput = {
@@ -4382,6 +4465,7 @@ export type BrandUncheckedCreateWithoutSeoBriefsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutSeoBriefsInput = {
@@ -4448,6 +4532,7 @@ export type BrandUpdateWithoutSeoBriefsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutSeoBriefsInput = {
@@ -4498,6 +4583,7 @@ export type BrandUncheckedUpdateWithoutSeoBriefsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutGrowthWeekPlansInput = {
@@ -4548,6 +4634,7 @@ export type BrandCreateWithoutGrowthWeekPlansInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutGrowthWeekPlansInput = {
@@ -4598,6 +4685,7 @@ export type BrandUncheckedCreateWithoutGrowthWeekPlansInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutGrowthWeekPlansInput = {
@@ -4664,6 +4752,7 @@ export type BrandUpdateWithoutGrowthWeekPlansInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutGrowthWeekPlansInput = {
@@ -4714,6 +4803,7 @@ export type BrandUncheckedUpdateWithoutGrowthWeekPlansInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutProposedActionsInput = {
@@ -4764,6 +4854,7 @@ export type BrandCreateWithoutProposedActionsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutProposedActionsInput = {
@@ -4814,6 +4905,7 @@ export type BrandUncheckedCreateWithoutProposedActionsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutProposedActionsInput = {
@@ -4880,6 +4972,7 @@ export type BrandUpdateWithoutProposedActionsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutProposedActionsInput = {
@@ -4930,6 +5023,7 @@ export type BrandUncheckedUpdateWithoutProposedActionsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutSearchConsoleSyncsInput = {
@@ -4980,6 +5074,7 @@ export type BrandCreateWithoutSearchConsoleSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutSearchConsoleSyncsInput = {
@@ -5030,6 +5125,7 @@ export type BrandUncheckedCreateWithoutSearchConsoleSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutSearchConsoleSyncsInput = {
@@ -5096,6 +5192,7 @@ export type BrandUpdateWithoutSearchConsoleSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutSearchConsoleSyncsInput = {
@@ -5146,6 +5243,7 @@ export type BrandUncheckedUpdateWithoutSearchConsoleSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutSearchConsoleRowsInput = {
@@ -5196,6 +5294,7 @@ export type BrandCreateWithoutSearchConsoleRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutSearchConsoleRowsInput = {
@@ -5246,6 +5345,7 @@ export type BrandUncheckedCreateWithoutSearchConsoleRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutSearchConsoleRowsInput = {
@@ -5312,6 +5412,7 @@ export type BrandUpdateWithoutSearchConsoleRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutSearchConsoleRowsInput = {
@@ -5362,6 +5463,7 @@ export type BrandUncheckedUpdateWithoutSearchConsoleRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutAdsSyncsInput = {
@@ -5412,6 +5514,7 @@ export type BrandCreateWithoutAdsSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutAdsSyncsInput = {
@@ -5462,6 +5565,7 @@ export type BrandUncheckedCreateWithoutAdsSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutAdsSyncsInput = {
@@ -5528,6 +5632,7 @@ export type BrandUpdateWithoutAdsSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutAdsSyncsInput = {
@@ -5578,6 +5683,7 @@ export type BrandUncheckedUpdateWithoutAdsSyncsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutAdsRowsInput = {
@@ -5628,6 +5734,7 @@ export type BrandCreateWithoutAdsRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutAdsRowsInput = {
@@ -5678,6 +5785,7 @@ export type BrandUncheckedCreateWithoutAdsRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutAdsRowsInput = {
@@ -5744,6 +5852,7 @@ export type BrandUpdateWithoutAdsRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutAdsRowsInput = {
@@ -5794,6 +5903,7 @@ export type BrandUncheckedUpdateWithoutAdsRowsInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutSalesCampaignsInput = {
@@ -5844,6 +5954,7 @@ export type BrandCreateWithoutSalesCampaignsInput = {
   adsRows?: Prisma.AdsRowCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutSalesCampaignsInput = {
@@ -5894,6 +6005,7 @@ export type BrandUncheckedCreateWithoutSalesCampaignsInput = {
   adsRows?: Prisma.AdsRowUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutSalesCampaignsInput = {
@@ -5960,6 +6072,7 @@ export type BrandUpdateWithoutSalesCampaignsInput = {
   adsRows?: Prisma.AdsRowUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutSalesCampaignsInput = {
@@ -6010,6 +6123,7 @@ export type BrandUncheckedUpdateWithoutSalesCampaignsInput = {
   adsRows?: Prisma.AdsRowUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateWithoutProspectsInput = {
@@ -6060,6 +6174,7 @@ export type BrandCreateWithoutProspectsInput = {
   adsRows?: Prisma.AdsRowCreateNestedManyWithoutBrandInput
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutProspectsInput = {
@@ -6110,6 +6225,7 @@ export type BrandUncheckedCreateWithoutProspectsInput = {
   adsRows?: Prisma.AdsRowUncheckedCreateNestedManyWithoutBrandInput
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutProspectsInput = {
@@ -6176,6 +6292,7 @@ export type BrandUpdateWithoutProspectsInput = {
   adsRows?: Prisma.AdsRowUpdateManyWithoutBrandNestedInput
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutProspectsInput = {
@@ -6225,6 +6342,227 @@ export type BrandUncheckedUpdateWithoutProspectsInput = {
   adsSyncs?: Prisma.AdsSyncUncheckedUpdateManyWithoutBrandNestedInput
   adsRows?: Prisma.AdsRowUncheckedUpdateManyWithoutBrandNestedInput
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
+  billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
+}
+
+export type BrandCreateWithoutBillingCustomersInput = {
+  id?: string
+  name: string
+  slug: string
+  websiteUrl?: string | null
+  description?: string | null
+  status?: $Enums.BrandStatus
+  searchConsoleProperty?: string | null
+  githubOwner?: string | null
+  githubRepo?: string | null
+  githubBranch?: string | null
+  contentFormat?: $Enums.ContentFormat
+  contentDirectory?: string | null
+  publicRoute?: string | null
+  assetsDirectory?: string | null
+  defaultBranch?: string | null
+  publishingMode?: $Enums.PublishingMode
+  vercelProjectId?: string | null
+  googleAdsCustomerId?: string | null
+  googleBusinessAccountId?: string | null
+  googleBusinessLocationId?: string | null
+  googleBusinessLocationName?: string | null
+  contextUpdatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workspace: Prisma.WorkspaceCreateNestedOneWithoutBrandsInput
+  profile?: Prisma.BrandProfileCreateNestedOneWithoutBrandInput
+  audiences?: Prisma.AudienceCreateNestedManyWithoutBrandInput
+  voiceRules?: Prisma.VoiceRuleCreateNestedManyWithoutBrandInput
+  goldenExamples?: Prisma.GoldenExampleCreateNestedManyWithoutBrandInput
+  observations?: Prisma.ObservationCreateNestedManyWithoutBrandInput
+  competitors?: Prisma.CompetitorCreateNestedManyWithoutBrandInput
+  marketSignals?: Prisma.MarketSignalCreateNestedManyWithoutBrandInput
+  opportunities?: Prisma.OpportunityCreateNestedManyWithoutBrandInput
+  contentAssets?: Prisma.ContentAssetCreateNestedManyWithoutBrandInput
+  visualAssets?: Prisma.VisualAssetCreateNestedManyWithoutBrandInput
+  websitePages?: Prisma.WebsitePageCreateNestedManyWithoutBrandInput
+  keywords?: Prisma.KeywordCreateNestedManyWithoutBrandInput
+  serpCompetitors?: Prisma.SerpCompetitorCreateNestedManyWithoutBrandInput
+  seoBriefs?: Prisma.SeoBriefCreateNestedManyWithoutBrandInput
+  growthWeekPlans?: Prisma.GrowthWeekPlanCreateNestedManyWithoutBrandInput
+  proposedActions?: Prisma.ProposedActionCreateNestedManyWithoutBrandInput
+  searchConsoleSyncs?: Prisma.SearchConsoleSyncCreateNestedManyWithoutBrandInput
+  searchConsoleRows?: Prisma.SearchConsoleRowCreateNestedManyWithoutBrandInput
+  adsSyncs?: Prisma.AdsSyncCreateNestedManyWithoutBrandInput
+  adsRows?: Prisma.AdsRowCreateNestedManyWithoutBrandInput
+  salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
+  prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
+  billingDocuments?: Prisma.BillingDocumentCreateNestedManyWithoutBrandInput
+}
+
+export type BrandUncheckedCreateWithoutBillingCustomersInput = {
+  id?: string
+  workspaceId: string
+  name: string
+  slug: string
+  websiteUrl?: string | null
+  description?: string | null
+  status?: $Enums.BrandStatus
+  searchConsoleProperty?: string | null
+  githubOwner?: string | null
+  githubRepo?: string | null
+  githubBranch?: string | null
+  contentFormat?: $Enums.ContentFormat
+  contentDirectory?: string | null
+  publicRoute?: string | null
+  assetsDirectory?: string | null
+  defaultBranch?: string | null
+  publishingMode?: $Enums.PublishingMode
+  vercelProjectId?: string | null
+  googleAdsCustomerId?: string | null
+  googleBusinessAccountId?: string | null
+  googleBusinessLocationId?: string | null
+  googleBusinessLocationName?: string | null
+  contextUpdatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.BrandProfileUncheckedCreateNestedOneWithoutBrandInput
+  audiences?: Prisma.AudienceUncheckedCreateNestedManyWithoutBrandInput
+  voiceRules?: Prisma.VoiceRuleUncheckedCreateNestedManyWithoutBrandInput
+  goldenExamples?: Prisma.GoldenExampleUncheckedCreateNestedManyWithoutBrandInput
+  observations?: Prisma.ObservationUncheckedCreateNestedManyWithoutBrandInput
+  competitors?: Prisma.CompetitorUncheckedCreateNestedManyWithoutBrandInput
+  marketSignals?: Prisma.MarketSignalUncheckedCreateNestedManyWithoutBrandInput
+  opportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutBrandInput
+  contentAssets?: Prisma.ContentAssetUncheckedCreateNestedManyWithoutBrandInput
+  visualAssets?: Prisma.VisualAssetUncheckedCreateNestedManyWithoutBrandInput
+  websitePages?: Prisma.WebsitePageUncheckedCreateNestedManyWithoutBrandInput
+  keywords?: Prisma.KeywordUncheckedCreateNestedManyWithoutBrandInput
+  serpCompetitors?: Prisma.SerpCompetitorUncheckedCreateNestedManyWithoutBrandInput
+  seoBriefs?: Prisma.SeoBriefUncheckedCreateNestedManyWithoutBrandInput
+  growthWeekPlans?: Prisma.GrowthWeekPlanUncheckedCreateNestedManyWithoutBrandInput
+  proposedActions?: Prisma.ProposedActionUncheckedCreateNestedManyWithoutBrandInput
+  searchConsoleSyncs?: Prisma.SearchConsoleSyncUncheckedCreateNestedManyWithoutBrandInput
+  searchConsoleRows?: Prisma.SearchConsoleRowUncheckedCreateNestedManyWithoutBrandInput
+  adsSyncs?: Prisma.AdsSyncUncheckedCreateNestedManyWithoutBrandInput
+  adsRows?: Prisma.AdsRowUncheckedCreateNestedManyWithoutBrandInput
+  salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
+  prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
+  billingDocuments?: Prisma.BillingDocumentUncheckedCreateNestedManyWithoutBrandInput
+}
+
+export type BrandCreateOrConnectWithoutBillingCustomersInput = {
+  where: Prisma.BrandWhereUniqueInput
+  create: Prisma.XOR<Prisma.BrandCreateWithoutBillingCustomersInput, Prisma.BrandUncheckedCreateWithoutBillingCustomersInput>
+}
+
+export type BrandUpsertWithoutBillingCustomersInput = {
+  update: Prisma.XOR<Prisma.BrandUpdateWithoutBillingCustomersInput, Prisma.BrandUncheckedUpdateWithoutBillingCustomersInput>
+  create: Prisma.XOR<Prisma.BrandCreateWithoutBillingCustomersInput, Prisma.BrandUncheckedCreateWithoutBillingCustomersInput>
+  where?: Prisma.BrandWhereInput
+}
+
+export type BrandUpdateToOneWithWhereWithoutBillingCustomersInput = {
+  where?: Prisma.BrandWhereInput
+  data: Prisma.XOR<Prisma.BrandUpdateWithoutBillingCustomersInput, Prisma.BrandUncheckedUpdateWithoutBillingCustomersInput>
+}
+
+export type BrandUpdateWithoutBillingCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBrandStatusFieldUpdateOperationsInput | $Enums.BrandStatus
+  searchConsoleProperty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubOwner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubRepo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentFormat?: Prisma.EnumContentFormatFieldUpdateOperationsInput | $Enums.ContentFormat
+  contentDirectory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicRoute?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assetsDirectory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishingMode?: Prisma.EnumPublishingModeFieldUpdateOperationsInput | $Enums.PublishingMode
+  vercelProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAdsCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleBusinessAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleBusinessLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleBusinessLocationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contextUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutBrandsNestedInput
+  profile?: Prisma.BrandProfileUpdateOneWithoutBrandNestedInput
+  audiences?: Prisma.AudienceUpdateManyWithoutBrandNestedInput
+  voiceRules?: Prisma.VoiceRuleUpdateManyWithoutBrandNestedInput
+  goldenExamples?: Prisma.GoldenExampleUpdateManyWithoutBrandNestedInput
+  observations?: Prisma.ObservationUpdateManyWithoutBrandNestedInput
+  competitors?: Prisma.CompetitorUpdateManyWithoutBrandNestedInput
+  marketSignals?: Prisma.MarketSignalUpdateManyWithoutBrandNestedInput
+  opportunities?: Prisma.OpportunityUpdateManyWithoutBrandNestedInput
+  contentAssets?: Prisma.ContentAssetUpdateManyWithoutBrandNestedInput
+  visualAssets?: Prisma.VisualAssetUpdateManyWithoutBrandNestedInput
+  websitePages?: Prisma.WebsitePageUpdateManyWithoutBrandNestedInput
+  keywords?: Prisma.KeywordUpdateManyWithoutBrandNestedInput
+  serpCompetitors?: Prisma.SerpCompetitorUpdateManyWithoutBrandNestedInput
+  seoBriefs?: Prisma.SeoBriefUpdateManyWithoutBrandNestedInput
+  growthWeekPlans?: Prisma.GrowthWeekPlanUpdateManyWithoutBrandNestedInput
+  proposedActions?: Prisma.ProposedActionUpdateManyWithoutBrandNestedInput
+  searchConsoleSyncs?: Prisma.SearchConsoleSyncUpdateManyWithoutBrandNestedInput
+  searchConsoleRows?: Prisma.SearchConsoleRowUpdateManyWithoutBrandNestedInput
+  adsSyncs?: Prisma.AdsSyncUpdateManyWithoutBrandNestedInput
+  adsRows?: Prisma.AdsRowUpdateManyWithoutBrandNestedInput
+  salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
+  prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
+  billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+}
+
+export type BrandUncheckedUpdateWithoutBillingCustomersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumBrandStatusFieldUpdateOperationsInput | $Enums.BrandStatus
+  searchConsoleProperty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubOwner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubRepo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentFormat?: Prisma.EnumContentFormatFieldUpdateOperationsInput | $Enums.ContentFormat
+  contentDirectory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicRoute?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assetsDirectory?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publishingMode?: Prisma.EnumPublishingModeFieldUpdateOperationsInput | $Enums.PublishingMode
+  vercelProjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleAdsCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleBusinessAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleBusinessLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleBusinessLocationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contextUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.BrandProfileUncheckedUpdateOneWithoutBrandNestedInput
+  audiences?: Prisma.AudienceUncheckedUpdateManyWithoutBrandNestedInput
+  voiceRules?: Prisma.VoiceRuleUncheckedUpdateManyWithoutBrandNestedInput
+  goldenExamples?: Prisma.GoldenExampleUncheckedUpdateManyWithoutBrandNestedInput
+  observations?: Prisma.ObservationUncheckedUpdateManyWithoutBrandNestedInput
+  competitors?: Prisma.CompetitorUncheckedUpdateManyWithoutBrandNestedInput
+  marketSignals?: Prisma.MarketSignalUncheckedUpdateManyWithoutBrandNestedInput
+  opportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutBrandNestedInput
+  contentAssets?: Prisma.ContentAssetUncheckedUpdateManyWithoutBrandNestedInput
+  visualAssets?: Prisma.VisualAssetUncheckedUpdateManyWithoutBrandNestedInput
+  websitePages?: Prisma.WebsitePageUncheckedUpdateManyWithoutBrandNestedInput
+  keywords?: Prisma.KeywordUncheckedUpdateManyWithoutBrandNestedInput
+  serpCompetitors?: Prisma.SerpCompetitorUncheckedUpdateManyWithoutBrandNestedInput
+  seoBriefs?: Prisma.SeoBriefUncheckedUpdateManyWithoutBrandNestedInput
+  growthWeekPlans?: Prisma.GrowthWeekPlanUncheckedUpdateManyWithoutBrandNestedInput
+  proposedActions?: Prisma.ProposedActionUncheckedUpdateManyWithoutBrandNestedInput
+  searchConsoleSyncs?: Prisma.SearchConsoleSyncUncheckedUpdateManyWithoutBrandNestedInput
+  searchConsoleRows?: Prisma.SearchConsoleRowUncheckedUpdateManyWithoutBrandNestedInput
+  adsSyncs?: Prisma.AdsSyncUncheckedUpdateManyWithoutBrandNestedInput
+  adsRows?: Prisma.AdsRowUncheckedUpdateManyWithoutBrandNestedInput
+  salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
+  prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
 }
 
@@ -6276,6 +6614,7 @@ export type BrandCreateWithoutBillingDocumentsInput = {
   adsRows?: Prisma.AdsRowCreateNestedManyWithoutBrandInput
   salesCampaigns?: Prisma.SalesCampaignCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutBrandInput
 }
 
 export type BrandUncheckedCreateWithoutBillingDocumentsInput = {
@@ -6326,6 +6665,7 @@ export type BrandUncheckedCreateWithoutBillingDocumentsInput = {
   adsRows?: Prisma.AdsRowUncheckedCreateNestedManyWithoutBrandInput
   salesCampaigns?: Prisma.SalesCampaignUncheckedCreateNestedManyWithoutBrandInput
   prospects?: Prisma.ProspectUncheckedCreateNestedManyWithoutBrandInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutBrandInput
 }
 
 export type BrandCreateOrConnectWithoutBillingDocumentsInput = {
@@ -6392,6 +6732,7 @@ export type BrandUpdateWithoutBillingDocumentsInput = {
   adsRows?: Prisma.AdsRowUpdateManyWithoutBrandNestedInput
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutBillingDocumentsInput = {
@@ -6442,6 +6783,7 @@ export type BrandUncheckedUpdateWithoutBillingDocumentsInput = {
   adsRows?: Prisma.AdsRowUncheckedUpdateManyWithoutBrandNestedInput
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandCreateManyWorkspaceInput = {
@@ -6519,6 +6861,7 @@ export type BrandUpdateWithoutWorkspaceInput = {
   salesCampaigns?: Prisma.SalesCampaignUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateWithoutWorkspaceInput = {
@@ -6569,6 +6912,7 @@ export type BrandUncheckedUpdateWithoutWorkspaceInput = {
   salesCampaigns?: Prisma.SalesCampaignUncheckedUpdateManyWithoutBrandNestedInput
   prospects?: Prisma.ProspectUncheckedUpdateManyWithoutBrandNestedInput
   billingDocuments?: Prisma.BillingDocumentUncheckedUpdateManyWithoutBrandNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput
 }
 
 export type BrandUncheckedUpdateManyWithoutWorkspaceInput = {
@@ -6626,6 +6970,7 @@ export type BrandCountOutputType = {
   salesCampaigns: number
   prospects: number
   billingDocuments: number
+  billingCustomers: number
 }
 
 export type BrandCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6651,6 +6996,7 @@ export type BrandCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   salesCampaigns?: boolean | BrandCountOutputTypeCountSalesCampaignsArgs
   prospects?: boolean | BrandCountOutputTypeCountProspectsArgs
   billingDocuments?: boolean | BrandCountOutputTypeCountBillingDocumentsArgs
+  billingCustomers?: boolean | BrandCountOutputTypeCountBillingCustomersArgs
 }
 
 /**
@@ -6817,6 +7163,13 @@ export type BrandCountOutputTypeCountBillingDocumentsArgs<ExtArgs extends runtim
   where?: Prisma.BillingDocumentWhereInput
 }
 
+/**
+ * BrandCountOutputType without action
+ */
+export type BrandCountOutputTypeCountBillingCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BillingCustomerWhereInput
+}
+
 
 export type BrandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -6868,6 +7221,7 @@ export type BrandSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   salesCampaigns?: boolean | Prisma.Brand$salesCampaignsArgs<ExtArgs>
   prospects?: boolean | Prisma.Brand$prospectsArgs<ExtArgs>
   billingDocuments?: boolean | Prisma.Brand$billingDocumentsArgs<ExtArgs>
+  billingCustomers?: boolean | Prisma.Brand$billingCustomersArgs<ExtArgs>
   _count?: boolean | Prisma.BrandCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["brand"]>
 
@@ -6983,6 +7337,7 @@ export type BrandInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   salesCampaigns?: boolean | Prisma.Brand$salesCampaignsArgs<ExtArgs>
   prospects?: boolean | Prisma.Brand$prospectsArgs<ExtArgs>
   billingDocuments?: boolean | Prisma.Brand$billingDocumentsArgs<ExtArgs>
+  billingCustomers?: boolean | Prisma.Brand$billingCustomersArgs<ExtArgs>
   _count?: boolean | Prisma.BrandCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BrandIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7019,6 +7374,7 @@ export type $BrandPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     salesCampaigns: Prisma.$SalesCampaignPayload<ExtArgs>[]
     prospects: Prisma.$ProspectPayload<ExtArgs>[]
     billingDocuments: Prisma.$BillingDocumentPayload<ExtArgs>[]
+    billingCustomers: Prisma.$BillingCustomerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -7468,6 +7824,7 @@ export interface Prisma__BrandClient<T, Null = never, ExtArgs extends runtime.Ty
   salesCampaigns<T extends Prisma.Brand$salesCampaignsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Brand$salesCampaignsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   prospects<T extends Prisma.Brand$prospectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Brand$prospectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProspectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billingDocuments<T extends Prisma.Brand$billingDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Brand$billingDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  billingCustomers<T extends Prisma.Brand$billingCustomersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Brand$billingCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8467,6 +8824,30 @@ export type Brand$billingDocumentsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.BillingDocumentScalarFieldEnum | Prisma.BillingDocumentScalarFieldEnum[]
+}
+
+/**
+ * Brand.billingCustomers
+ */
+export type Brand$billingCustomersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BillingCustomer
+   */
+  select?: Prisma.BillingCustomerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BillingCustomer
+   */
+  omit?: Prisma.BillingCustomerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BillingCustomerInclude<ExtArgs> | null
+  where?: Prisma.BillingCustomerWhereInput
+  orderBy?: Prisma.BillingCustomerOrderByWithRelationInput | Prisma.BillingCustomerOrderByWithRelationInput[]
+  cursor?: Prisma.BillingCustomerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BillingCustomerScalarFieldEnum | Prisma.BillingCustomerScalarFieldEnum[]
 }
 
 /**

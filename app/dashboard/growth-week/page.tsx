@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { GenerateGrowthWeek } from "@/components/growth-week/generate-week";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,7 @@ function toLocalInput(date: Date | null) {
 export default async function GrowthWeekPage({
   searchParams,
 }: PageProps<"/dashboard/growth-week">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 

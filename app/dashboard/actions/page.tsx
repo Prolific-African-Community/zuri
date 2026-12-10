@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import {
   approveAction,
   dismissAction,
@@ -178,6 +179,7 @@ function Chips({
 export default async function ActionsPage({
   searchParams,
 }: PageProps<"/dashboard/actions">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 

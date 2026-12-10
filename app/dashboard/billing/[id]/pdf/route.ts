@@ -9,7 +9,7 @@ export async function GET(
   const workspace = await billingWorkspace();
   const { id } = await params;
   try {
-    const bytes = await previewDocument(workspace.id, id);
+    const bytes = await previewDocument(workspace, id);
     const download = new URL(request.url).searchParams.has("download");
     return new Response(new Uint8Array(bytes), {
       headers: {
@@ -27,7 +27,12 @@ export async function GET(
             ? e.message
             : "Génération du PDF indisponible.",
       },
-      { status: e instanceof BillingError ? 422 : 500 },
+      {
+        status: e instanceof BillingError
+          ? e.message === "Document introuvable." ? 404 : 422
+          : 500,
+        headers: { "Cache-Control": "private, no-store" },
+      },
     );
   }
 }

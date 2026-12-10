@@ -89,6 +89,7 @@ export const ModelName = {
   SalesResearchRun: 'SalesResearchRun',
   BillingCompany: 'BillingCompany',
   BillingCustomer: 'BillingCustomer',
+  AccessUser: 'AccessUser',
   BillingDocument: 'BillingDocument'
 } as const
 
@@ -855,6 +856,8 @@ export type BillingCompanyScalarFieldEnum = (typeof BillingCompanyScalarFieldEnu
 export const BillingCustomerScalarFieldEnum = {
   id: 'id',
   workspaceId: 'workspaceId',
+  companyId: 'companyId',
+  brandId: 'brandId',
   name: 'name',
   details: 'details',
   createdAt: 'createdAt',
@@ -862,6 +865,26 @@ export const BillingCustomerScalarFieldEnum = {
 } as const
 
 export type BillingCustomerScalarFieldEnum = (typeof BillingCustomerScalarFieldEnum)[keyof typeof BillingCustomerScalarFieldEnum]
+
+
+export const AccessUserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  admin: 'admin',
+  companyIds: 'companyIds',
+  brandIds: 'brandIds',
+  modules: 'modules',
+  expiresAt: 'expiresAt',
+  disabledAt: 'disabledAt',
+  activatedAt: 'activatedAt',
+  sessionVersion: 'sessionVersion',
+  challengeHash: 'challengeHash',
+  challengeUntil: 'challengeUntil',
+  challengeSentAt: 'challengeSentAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AccessUserScalarFieldEnum = (typeof AccessUserScalarFieldEnum)[keyof typeof AccessUserScalarFieldEnum]
 
 
 export const BillingDocumentScalarFieldEnum = {

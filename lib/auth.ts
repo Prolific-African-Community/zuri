@@ -1,9 +1,6 @@
 /**
- * Single-admin session auth.
- *
- * A session is an HMAC-signed expiry stamp held in an HttpOnly cookie — no
- * database table, no library. Uses Web Crypto so the exact same code runs in
- * `proxy.ts` and inside Server Actions.
+ * Signed HttpOnly sessions. Personal sessions also carry an account ID and
+ * version, checked against the database on protected server entry points.
  */
 
 export const SESSION_COOKIE = "zuri_session";
@@ -28,10 +25,13 @@ function adminPassword() {
 }
 
 /** True when auth is configured at all — used to fail closed, never open. */
+export function legacyEnabled() {
+  return process.env.AUTH_DISABLE_SHARED !== "1" &&
+    Boolean(process.env.AUTH_PASSWORD?.trim());
+}
+
 export function authConfigured() {
-  return Boolean(
-    process.env.AUTH_SECRET?.trim() && process.env.AUTH_PASSWORD?.trim(),
-  );
+  return (process.env.AUTH_SECRET?.trim().length ?? 0) >= 16;
 }
 
 function toBase64Url(bytes: ArrayBuffer) {
@@ -72,27 +72,39 @@ export async function checkPassword(candidate: string) {
   return safeEqual(a, b);
 }
 
-export async function createSessionToken() {
+export async function createSessionToken(account?: {
+  id: string;
+  sessionVersion: number;
+  admin: boolean;
+}) {
   const expiresAt = Date.now() + SESSION_MAX_AGE_SECONDS * 1000;
-  const payload = String(expiresAt);
+  const payload = account
+    ? `v1:${expiresAt}:${account.id}:${account.sessionVersion}:${account.admin ? "admin" : "member"}`
+    : String(expiresAt);
   return `${payload}.${await sign(payload)}`;
 }
 
-export async function isValidSessionToken(token: string | undefined | null) {
-  if (!token) return false;
+export async function readSessionToken(token: string | undefined | null) {
+  if (!token) return null;
 
   const separator = token.lastIndexOf(".");
-  if (separator <= 0) return false;
+  if (separator <= 0) return null;
 
   const payload = token.slice(0, separator);
   const signature = token.slice(separator + 1);
 
-  const expiresAt = Number(payload);
-  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return false;
+  const personal = /^v1:(\d+):([a-z0-9]+):(\d+):(admin|member)$/.exec(payload);
+  const legacy = /^\d+$/.test(payload) && legacyEnabled();
+  if (!personal && !legacy) return null;
+  const expiresAt = Number(personal?.[1] ?? payload);
+  if (!Number.isSafeInteger(expiresAt) || expiresAt <= Date.now()) return null;
 
   try {
-    return safeEqual(signature, await sign(payload));
+    if (!safeEqual(signature, await sign(payload))) return null;
+    return personal
+      ? { kind: "personal" as const, id: personal[2], version: Number(personal[3]), admin: personal[4] === "admin" }
+      : { kind: "legacy" as const, admin: true as const };
   } catch {
-    return false;
+    return null;
   }
 }

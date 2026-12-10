@@ -13,6 +13,7 @@ export type ReviewState = { status: "idle" | "done" | "error"; message: string }
  * the review approved a specific state, not a title.
  */
 export async function resetReview(contentAssetId: string) {
+  await requireSession();
   const prisma = getPrisma();
   await Promise.all([
     // An approved-but-unpublished article goes back to being a draft.

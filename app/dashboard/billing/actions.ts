@@ -1,20 +1,22 @@
 "use server";
-import { billingWorkspace } from "@/lib/billing/access";
+import { allowedBillingWorkspaces, billingWorkspace, BILLING_WORKSPACE_COOKIE } from "@/lib/billing/access";
+import { requireIdentity } from "@/lib/session";
 import {
   saveDraft,
   issueDocument,
   copyDocument,
   changeStatus,
   safeError,
+  saveCustomer,
 } from "@/lib/billing/service";
 import {
-  parseParty,
   parseCompany,
   type CompanyProfile,
 } from "@/lib/billing/domain";
 import { saveCompanyForm } from "@/lib/billing/company-logo";
-import { getPrisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export type Result = {
   id?: string;
@@ -29,7 +31,7 @@ export async function saveDocumentAction(
 ): Promise<Result> {
   const w = await billingWorkspace();
   try {
-    const d = await saveDraft(w.id, input, id, revision);
+    const d = await saveDraft(w, input, id, revision);
     revalidatePath("/dashboard/billing");
     return { id: d.id, message: "Brouillon enregistré." };
   } catch (e) {
@@ -45,10 +47,10 @@ export async function documentAction(
   try {
     const d =
       action === "ISSUE"
-        ? await issueDocument(w.id, id, revision)
+        ? await issueDocument(w, id, revision)
         : action === "DUPLICATE" || action === "CONVERT"
-          ? await copyDocument(w.id, id, action === "CONVERT")
-          : await changeStatus(w.id, id, action, revision);
+          ? await copyDocument(w, id, action === "CONVERT")
+          : await changeStatus(w, id, action, revision);
     revalidatePath("/dashboard/billing");
     return { id: d.id, message: "Document mis à jour." };
   } catch (e) {
@@ -58,7 +60,7 @@ export async function documentAction(
 export async function companyAction(form: FormData): Promise<Result> {
   const w = await billingWorkspace();
   try {
-    const c = await saveCompanyForm(w.id, form);
+    const c = await saveCompanyForm(w, form);
     revalidatePath("/dashboard/billing");
     return {
       id: c.id,
@@ -69,16 +71,24 @@ export async function companyAction(form: FormData): Promise<Result> {
     return { error: safeError(e) };
   }
 }
-export async function customerAction(input: unknown): Promise<Result> {
+export async function customerAction(input: unknown, companyId: string, brandId: string): Promise<Result> {
   const w = await billingWorkspace();
   try {
-    const details = parseParty(input);
-    const c = await getPrisma().billingCustomer.create({
-      data: { workspaceId: w.id, name: details.name, details },
-    });
+    const c = await saveCustomer(w, input, companyId, brandId);
     revalidatePath("/dashboard/billing");
     return { id: c.id, message: "Client enregistré." };
   } catch (e) {
     return { error: safeError(e) };
   }
+}
+
+export async function selectBillingWorkspace(form: FormData) {
+  const session = await requireIdentity();
+  const workspaces = await allowedBillingWorkspaces(session);
+  const selected = workspaces.find((w) => w.id === form.get("workspace"));
+  if (!selected) return;
+  (await cookies()).set(BILLING_WORKSPACE_COOKIE, selected.id, {
+    httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/",
+  });
+  redirect("/dashboard/billing");
 }

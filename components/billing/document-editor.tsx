@@ -20,7 +20,7 @@ type Company = { id: string; name: string; profile: CompanyProfile };
 type Props = {
   brands: { id: string; name: string }[];
   companies: Company[];
-  customers: { id: string; name: string; details: Party }[];
+  customers: { id: string; name: string; companyId: string | null; brandId: string | null; details: Party }[];
   initial: Draft;
   id?: string;
   revision?: number;
@@ -218,7 +218,8 @@ export function DocumentEditor({
                 }}
               >
                 <option value="">Saisir un client</option>
-                {customers.map((c) => (
+                {customers.filter((c) => (!c.companyId || c.companyId === d.companyId) &&
+                  (!c.brandId || c.brandId === d.brandId)).map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
                   </option>
@@ -274,7 +275,7 @@ export function DocumentEditor({
               type="button"
               variant="secondary"
               className="mt-5"
-              onClick={() => run(() => customerAction(d.customer), false)}
+              onClick={() => run(() => customerAction(d.customer, d.companyId, d.brandId), false)}
             >
               Enregistrer ce client
             </Button>

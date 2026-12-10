@@ -53,6 +53,7 @@ export const navigation: NavGroup[] = [
     label: "Foundation",
     items: [
       { label: "Brands", href: "/dashboard/brands", icon: BrandsIcon, enabled: true },
+      { label: "Admin", href: "/dashboard/admin", icon: SettingsIcon, enabled: true },
       { label: "Settings", icon: SettingsIcon, enabled: false },
     ],
   },

@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { ProspectTable } from "@/components/sales/prospect-table";
 import { SalesNav } from "@/components/sales/sales-ui";
 import { CONTACTABILITY_LEVELS } from "@/lib/contactability";
@@ -70,6 +71,7 @@ function read(value: string | string[] | undefined) {
 export default async function ProspectsPage({
   searchParams,
 }: PageProps<"/dashboard/sales/prospects">) {
+  await requireSession();
   const params = await searchParams;
   const brandId = read(params.brand);
   const campaignId = read(params.campaign);

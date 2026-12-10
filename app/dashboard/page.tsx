@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Page, PageHeader, Section, Stat } from "@/components/ui/layout";
 import { cn } from "@/lib/cn";
@@ -27,6 +28,7 @@ function readParam(value: string | string[] | undefined) {
 export default async function DashboardPage({
   searchParams,
 }: PageProps<"/dashboard">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 

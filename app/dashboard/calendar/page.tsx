@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { unscheduleContentAsset } from "@/app/dashboard/content/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,7 @@ function weekStart(date: Date) {
 }
 
 export default async function CalendarPage() {
+  await requireSession();
   const assets = await getPrisma().contentAsset.findMany({
     where: { scheduledAt: { not: null }, archivedAt: null },
     orderBy: { scheduledAt: "asc" },

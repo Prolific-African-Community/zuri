@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { AudiencesSection } from "@/components/brand/audiences-section";
 import { CompetitorsSection } from "@/components/brand/competitors-section";
 import { GoldenExamplesSection } from "@/components/brand/golden-examples-section";
@@ -36,6 +37,7 @@ const dateTime = new Intl.DateTimeFormat("en", {
 export const dynamic = "force-dynamic";
 
 export default async function BrandPage({ params }: PageProps<"/dashboard/brands/[brandId]">) {
+  await requireSession();
   const { brandId } = await params;
   const brand = await getPrisma().brand.findUnique({
     where: { id: brandId },

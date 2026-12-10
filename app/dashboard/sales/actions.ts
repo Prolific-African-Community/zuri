@@ -111,10 +111,12 @@ export async function setCampaignStatus(
 }
 
 export async function archiveCampaign(campaignId: string) {
+  await requireSession();
   await setCampaignStatus(campaignId, SalesCampaignStatus.ARCHIVED);
 }
 
 export async function restoreCampaign(campaignId: string) {
+  await requireSession();
   await setCampaignStatus(campaignId, SalesCampaignStatus.ACTIVE);
 }
 

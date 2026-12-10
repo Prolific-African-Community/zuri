@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { ContentRow, type ContentRowData } from "@/components/content/content-row";
 import { EmptyState, Page, PageHeader, Section } from "@/components/ui/layout";
 import { TabNav, type TabItem } from "@/components/ui/tab-nav";
@@ -123,6 +124,7 @@ function Chips({
 export default async function ContentPage({
   searchParams,
 }: PageProps<"/dashboard/content">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 

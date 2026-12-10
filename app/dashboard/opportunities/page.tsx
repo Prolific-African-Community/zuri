@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { ProposeAction } from "@/components/actions/propose-action";
 import { MetaIdeas } from "@/components/content/meta-ideas";
 import { GenerateArticle } from "@/components/opportunities/generate-article";
@@ -183,6 +184,7 @@ function Fields({
 export default async function OpportunitiesPage({
   searchParams,
 }: PageProps<"/dashboard/opportunities">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 

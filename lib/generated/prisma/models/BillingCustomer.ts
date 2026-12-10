@@ -27,6 +27,8 @@ export type AggregateBillingCustomer = {
 export type BillingCustomerMinAggregateOutputType = {
   id: string | null
   workspaceId: string | null
+  companyId: string | null
+  brandId: string | null
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -35,6 +37,8 @@ export type BillingCustomerMinAggregateOutputType = {
 export type BillingCustomerMaxAggregateOutputType = {
   id: string | null
   workspaceId: string | null
+  companyId: string | null
+  brandId: string | null
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -43,6 +47,8 @@ export type BillingCustomerMaxAggregateOutputType = {
 export type BillingCustomerCountAggregateOutputType = {
   id: number
   workspaceId: number
+  companyId: number
+  brandId: number
   name: number
   details: number
   createdAt: number
@@ -54,6 +60,8 @@ export type BillingCustomerCountAggregateOutputType = {
 export type BillingCustomerMinAggregateInputType = {
   id?: true
   workspaceId?: true
+  companyId?: true
+  brandId?: true
   name?: true
   createdAt?: true
   updatedAt?: true
@@ -62,6 +70,8 @@ export type BillingCustomerMinAggregateInputType = {
 export type BillingCustomerMaxAggregateInputType = {
   id?: true
   workspaceId?: true
+  companyId?: true
+  brandId?: true
   name?: true
   createdAt?: true
   updatedAt?: true
@@ -70,6 +80,8 @@ export type BillingCustomerMaxAggregateInputType = {
 export type BillingCustomerCountAggregateInputType = {
   id?: true
   workspaceId?: true
+  companyId?: true
+  brandId?: true
   name?: true
   details?: true
   createdAt?: true
@@ -152,6 +164,8 @@ export type BillingCustomerGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type BillingCustomerGroupByOutputType = {
   id: string
   workspaceId: string
+  companyId: string | null
+  brandId: string | null
   name: string
   details: runtime.JsonValue
   createdAt: Date
@@ -182,21 +196,29 @@ export type BillingCustomerWhereInput = {
   NOT?: Prisma.BillingCustomerWhereInput | Prisma.BillingCustomerWhereInput[]
   id?: Prisma.StringFilter<"BillingCustomer"> | string
   workspaceId?: Prisma.StringFilter<"BillingCustomer"> | string
+  companyId?: Prisma.StringNullableFilter<"BillingCustomer"> | string | null
+  brandId?: Prisma.StringNullableFilter<"BillingCustomer"> | string | null
   name?: Prisma.StringFilter<"BillingCustomer"> | string
   details?: Prisma.JsonFilter<"BillingCustomer">
   createdAt?: Prisma.DateTimeFilter<"BillingCustomer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BillingCustomer"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
+  company?: Prisma.XOR<Prisma.BillingCompanyNullableScalarRelationFilter, Prisma.BillingCompanyWhereInput> | null
+  brand?: Prisma.XOR<Prisma.BrandNullableScalarRelationFilter, Prisma.BrandWhereInput> | null
 }
 
 export type BillingCustomerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  brandId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   details?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   workspace?: Prisma.WorkspaceOrderByWithRelationInput
+  company?: Prisma.BillingCompanyOrderByWithRelationInput
+  brand?: Prisma.BrandOrderByWithRelationInput
 }
 
 export type BillingCustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -205,16 +227,22 @@ export type BillingCustomerWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.BillingCustomerWhereInput[]
   NOT?: Prisma.BillingCustomerWhereInput | Prisma.BillingCustomerWhereInput[]
   workspaceId?: Prisma.StringFilter<"BillingCustomer"> | string
+  companyId?: Prisma.StringNullableFilter<"BillingCustomer"> | string | null
+  brandId?: Prisma.StringNullableFilter<"BillingCustomer"> | string | null
   name?: Prisma.StringFilter<"BillingCustomer"> | string
   details?: Prisma.JsonFilter<"BillingCustomer">
   createdAt?: Prisma.DateTimeFilter<"BillingCustomer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BillingCustomer"> | Date | string
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
+  company?: Prisma.XOR<Prisma.BillingCompanyNullableScalarRelationFilter, Prisma.BillingCompanyWhereInput> | null
+  brand?: Prisma.XOR<Prisma.BrandNullableScalarRelationFilter, Prisma.BrandWhereInput> | null
 }, "id">
 
 export type BillingCustomerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  brandId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   details?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -230,6 +258,8 @@ export type BillingCustomerScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BillingCustomerScalarWhereWithAggregatesInput | Prisma.BillingCustomerScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"BillingCustomer"> | string
   workspaceId?: Prisma.StringWithAggregatesFilter<"BillingCustomer"> | string
+  companyId?: Prisma.StringNullableWithAggregatesFilter<"BillingCustomer"> | string | null
+  brandId?: Prisma.StringNullableWithAggregatesFilter<"BillingCustomer"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"BillingCustomer"> | string
   details?: Prisma.JsonWithAggregatesFilter<"BillingCustomer">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BillingCustomer"> | Date | string
@@ -243,11 +273,15 @@ export type BillingCustomerCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutBillingCustomersInput
+  company?: Prisma.BillingCompanyCreateNestedOneWithoutCustomersInput
+  brand?: Prisma.BrandCreateNestedOneWithoutBillingCustomersInput
 }
 
 export type BillingCustomerUncheckedCreateInput = {
   id?: string
   workspaceId: string
+  companyId?: string | null
+  brandId?: string | null
   name: string
   details: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -261,11 +295,15 @@ export type BillingCustomerUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutBillingCustomersNestedInput
+  company?: Prisma.BillingCompanyUpdateOneWithoutCustomersNestedInput
+  brand?: Prisma.BrandUpdateOneWithoutBillingCustomersNestedInput
 }
 
 export type BillingCustomerUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -275,6 +313,8 @@ export type BillingCustomerUncheckedUpdateInput = {
 export type BillingCustomerCreateManyInput = {
   id?: string
   workspaceId: string
+  companyId?: string | null
+  brandId?: string | null
   name: string
   details: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -292,6 +332,8 @@ export type BillingCustomerUpdateManyMutationInput = {
 export type BillingCustomerUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -311,6 +353,8 @@ export type BillingCustomerOrderByRelationAggregateInput = {
 export type BillingCustomerCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   details?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -320,6 +364,8 @@ export type BillingCustomerCountOrderByAggregateInput = {
 export type BillingCustomerMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -328,6 +374,8 @@ export type BillingCustomerMaxOrderByAggregateInput = {
 export type BillingCustomerMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workspaceId?: Prisma.SortOrder
+  companyId?: Prisma.SortOrder
+  brandId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -375,16 +423,104 @@ export type BillingCustomerUncheckedUpdateManyWithoutWorkspaceNestedInput = {
   deleteMany?: Prisma.BillingCustomerScalarWhereInput | Prisma.BillingCustomerScalarWhereInput[]
 }
 
+export type BillingCustomerCreateNestedManyWithoutBrandInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutBrandInput, Prisma.BillingCustomerUncheckedCreateWithoutBrandInput> | Prisma.BillingCustomerCreateWithoutBrandInput[] | Prisma.BillingCustomerUncheckedCreateWithoutBrandInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutBrandInput | Prisma.BillingCustomerCreateOrConnectWithoutBrandInput[]
+  createMany?: Prisma.BillingCustomerCreateManyBrandInputEnvelope
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+}
+
+export type BillingCustomerUncheckedCreateNestedManyWithoutBrandInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutBrandInput, Prisma.BillingCustomerUncheckedCreateWithoutBrandInput> | Prisma.BillingCustomerCreateWithoutBrandInput[] | Prisma.BillingCustomerUncheckedCreateWithoutBrandInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutBrandInput | Prisma.BillingCustomerCreateOrConnectWithoutBrandInput[]
+  createMany?: Prisma.BillingCustomerCreateManyBrandInputEnvelope
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+}
+
+export type BillingCustomerUpdateManyWithoutBrandNestedInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutBrandInput, Prisma.BillingCustomerUncheckedCreateWithoutBrandInput> | Prisma.BillingCustomerCreateWithoutBrandInput[] | Prisma.BillingCustomerUncheckedCreateWithoutBrandInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutBrandInput | Prisma.BillingCustomerCreateOrConnectWithoutBrandInput[]
+  upsert?: Prisma.BillingCustomerUpsertWithWhereUniqueWithoutBrandInput | Prisma.BillingCustomerUpsertWithWhereUniqueWithoutBrandInput[]
+  createMany?: Prisma.BillingCustomerCreateManyBrandInputEnvelope
+  set?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  disconnect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  delete?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  update?: Prisma.BillingCustomerUpdateWithWhereUniqueWithoutBrandInput | Prisma.BillingCustomerUpdateWithWhereUniqueWithoutBrandInput[]
+  updateMany?: Prisma.BillingCustomerUpdateManyWithWhereWithoutBrandInput | Prisma.BillingCustomerUpdateManyWithWhereWithoutBrandInput[]
+  deleteMany?: Prisma.BillingCustomerScalarWhereInput | Prisma.BillingCustomerScalarWhereInput[]
+}
+
+export type BillingCustomerUncheckedUpdateManyWithoutBrandNestedInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutBrandInput, Prisma.BillingCustomerUncheckedCreateWithoutBrandInput> | Prisma.BillingCustomerCreateWithoutBrandInput[] | Prisma.BillingCustomerUncheckedCreateWithoutBrandInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutBrandInput | Prisma.BillingCustomerCreateOrConnectWithoutBrandInput[]
+  upsert?: Prisma.BillingCustomerUpsertWithWhereUniqueWithoutBrandInput | Prisma.BillingCustomerUpsertWithWhereUniqueWithoutBrandInput[]
+  createMany?: Prisma.BillingCustomerCreateManyBrandInputEnvelope
+  set?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  disconnect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  delete?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  update?: Prisma.BillingCustomerUpdateWithWhereUniqueWithoutBrandInput | Prisma.BillingCustomerUpdateWithWhereUniqueWithoutBrandInput[]
+  updateMany?: Prisma.BillingCustomerUpdateManyWithWhereWithoutBrandInput | Prisma.BillingCustomerUpdateManyWithWhereWithoutBrandInput[]
+  deleteMany?: Prisma.BillingCustomerScalarWhereInput | Prisma.BillingCustomerScalarWhereInput[]
+}
+
+export type BillingCustomerCreateNestedManyWithoutCompanyInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutCompanyInput, Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput> | Prisma.BillingCustomerCreateWithoutCompanyInput[] | Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput | Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.BillingCustomerCreateManyCompanyInputEnvelope
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+}
+
+export type BillingCustomerUncheckedCreateNestedManyWithoutCompanyInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutCompanyInput, Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput> | Prisma.BillingCustomerCreateWithoutCompanyInput[] | Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput | Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput[]
+  createMany?: Prisma.BillingCustomerCreateManyCompanyInputEnvelope
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+}
+
+export type BillingCustomerUpdateManyWithoutCompanyNestedInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutCompanyInput, Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput> | Prisma.BillingCustomerCreateWithoutCompanyInput[] | Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput | Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.BillingCustomerUpsertWithWhereUniqueWithoutCompanyInput | Prisma.BillingCustomerUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.BillingCustomerCreateManyCompanyInputEnvelope
+  set?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  disconnect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  delete?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  update?: Prisma.BillingCustomerUpdateWithWhereUniqueWithoutCompanyInput | Prisma.BillingCustomerUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.BillingCustomerUpdateManyWithWhereWithoutCompanyInput | Prisma.BillingCustomerUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.BillingCustomerScalarWhereInput | Prisma.BillingCustomerScalarWhereInput[]
+}
+
+export type BillingCustomerUncheckedUpdateManyWithoutCompanyNestedInput = {
+  create?: Prisma.XOR<Prisma.BillingCustomerCreateWithoutCompanyInput, Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput> | Prisma.BillingCustomerCreateWithoutCompanyInput[] | Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput[]
+  connectOrCreate?: Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput | Prisma.BillingCustomerCreateOrConnectWithoutCompanyInput[]
+  upsert?: Prisma.BillingCustomerUpsertWithWhereUniqueWithoutCompanyInput | Prisma.BillingCustomerUpsertWithWhereUniqueWithoutCompanyInput[]
+  createMany?: Prisma.BillingCustomerCreateManyCompanyInputEnvelope
+  set?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  disconnect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  delete?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  connect?: Prisma.BillingCustomerWhereUniqueInput | Prisma.BillingCustomerWhereUniqueInput[]
+  update?: Prisma.BillingCustomerUpdateWithWhereUniqueWithoutCompanyInput | Prisma.BillingCustomerUpdateWithWhereUniqueWithoutCompanyInput[]
+  updateMany?: Prisma.BillingCustomerUpdateManyWithWhereWithoutCompanyInput | Prisma.BillingCustomerUpdateManyWithWhereWithoutCompanyInput[]
+  deleteMany?: Prisma.BillingCustomerScalarWhereInput | Prisma.BillingCustomerScalarWhereInput[]
+}
+
 export type BillingCustomerCreateWithoutWorkspaceInput = {
   id?: string
   name: string
   details: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  company?: Prisma.BillingCompanyCreateNestedOneWithoutCustomersInput
+  brand?: Prisma.BrandCreateNestedOneWithoutBillingCustomersInput
 }
 
 export type BillingCustomerUncheckedCreateWithoutWorkspaceInput = {
   id?: string
+  companyId?: string | null
+  brandId?: string | null
   name: string
   details: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -423,14 +559,108 @@ export type BillingCustomerScalarWhereInput = {
   NOT?: Prisma.BillingCustomerScalarWhereInput | Prisma.BillingCustomerScalarWhereInput[]
   id?: Prisma.StringFilter<"BillingCustomer"> | string
   workspaceId?: Prisma.StringFilter<"BillingCustomer"> | string
+  companyId?: Prisma.StringNullableFilter<"BillingCustomer"> | string | null
+  brandId?: Prisma.StringNullableFilter<"BillingCustomer"> | string | null
   name?: Prisma.StringFilter<"BillingCustomer"> | string
   details?: Prisma.JsonFilter<"BillingCustomer">
   createdAt?: Prisma.DateTimeFilter<"BillingCustomer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BillingCustomer"> | Date | string
 }
 
+export type BillingCustomerCreateWithoutBrandInput = {
+  id?: string
+  name: string
+  details: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workspace: Prisma.WorkspaceCreateNestedOneWithoutBillingCustomersInput
+  company?: Prisma.BillingCompanyCreateNestedOneWithoutCustomersInput
+}
+
+export type BillingCustomerUncheckedCreateWithoutBrandInput = {
+  id?: string
+  companyId?: string | null
+  name: string
+  details: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BillingCustomerCreateOrConnectWithoutBrandInput = {
+  where: Prisma.BillingCustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.BillingCustomerCreateWithoutBrandInput, Prisma.BillingCustomerUncheckedCreateWithoutBrandInput>
+}
+
+export type BillingCustomerCreateManyBrandInputEnvelope = {
+  data: Prisma.BillingCustomerCreateManyBrandInput | Prisma.BillingCustomerCreateManyBrandInput[]
+  skipDuplicates?: boolean
+}
+
+export type BillingCustomerUpsertWithWhereUniqueWithoutBrandInput = {
+  where: Prisma.BillingCustomerWhereUniqueInput
+  update: Prisma.XOR<Prisma.BillingCustomerUpdateWithoutBrandInput, Prisma.BillingCustomerUncheckedUpdateWithoutBrandInput>
+  create: Prisma.XOR<Prisma.BillingCustomerCreateWithoutBrandInput, Prisma.BillingCustomerUncheckedCreateWithoutBrandInput>
+}
+
+export type BillingCustomerUpdateWithWhereUniqueWithoutBrandInput = {
+  where: Prisma.BillingCustomerWhereUniqueInput
+  data: Prisma.XOR<Prisma.BillingCustomerUpdateWithoutBrandInput, Prisma.BillingCustomerUncheckedUpdateWithoutBrandInput>
+}
+
+export type BillingCustomerUpdateManyWithWhereWithoutBrandInput = {
+  where: Prisma.BillingCustomerScalarWhereInput
+  data: Prisma.XOR<Prisma.BillingCustomerUpdateManyMutationInput, Prisma.BillingCustomerUncheckedUpdateManyWithoutBrandInput>
+}
+
+export type BillingCustomerCreateWithoutCompanyInput = {
+  id?: string
+  name: string
+  details: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workspace: Prisma.WorkspaceCreateNestedOneWithoutBillingCustomersInput
+  brand?: Prisma.BrandCreateNestedOneWithoutBillingCustomersInput
+}
+
+export type BillingCustomerUncheckedCreateWithoutCompanyInput = {
+  id?: string
+  brandId?: string | null
+  name: string
+  details: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BillingCustomerCreateOrConnectWithoutCompanyInput = {
+  where: Prisma.BillingCustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.BillingCustomerCreateWithoutCompanyInput, Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput>
+}
+
+export type BillingCustomerCreateManyCompanyInputEnvelope = {
+  data: Prisma.BillingCustomerCreateManyCompanyInput | Prisma.BillingCustomerCreateManyCompanyInput[]
+  skipDuplicates?: boolean
+}
+
+export type BillingCustomerUpsertWithWhereUniqueWithoutCompanyInput = {
+  where: Prisma.BillingCustomerWhereUniqueInput
+  update: Prisma.XOR<Prisma.BillingCustomerUpdateWithoutCompanyInput, Prisma.BillingCustomerUncheckedUpdateWithoutCompanyInput>
+  create: Prisma.XOR<Prisma.BillingCustomerCreateWithoutCompanyInput, Prisma.BillingCustomerUncheckedCreateWithoutCompanyInput>
+}
+
+export type BillingCustomerUpdateWithWhereUniqueWithoutCompanyInput = {
+  where: Prisma.BillingCustomerWhereUniqueInput
+  data: Prisma.XOR<Prisma.BillingCustomerUpdateWithoutCompanyInput, Prisma.BillingCustomerUncheckedUpdateWithoutCompanyInput>
+}
+
+export type BillingCustomerUpdateManyWithWhereWithoutCompanyInput = {
+  where: Prisma.BillingCustomerScalarWhereInput
+  data: Prisma.XOR<Prisma.BillingCustomerUpdateManyMutationInput, Prisma.BillingCustomerUncheckedUpdateManyWithoutCompanyInput>
+}
+
 export type BillingCustomerCreateManyWorkspaceInput = {
   id?: string
+  companyId?: string | null
+  brandId?: string | null
   name: string
   details: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
@@ -443,10 +673,14 @@ export type BillingCustomerUpdateWithoutWorkspaceInput = {
   details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.BillingCompanyUpdateOneWithoutCustomersNestedInput
+  brand?: Prisma.BrandUpdateOneWithoutBillingCustomersNestedInput
 }
 
 export type BillingCustomerUncheckedUpdateWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -455,6 +689,82 @@ export type BillingCustomerUncheckedUpdateWithoutWorkspaceInput = {
 
 export type BillingCustomerUncheckedUpdateManyWithoutWorkspaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BillingCustomerCreateManyBrandInput = {
+  id?: string
+  companyId?: string | null
+  name: string
+  details: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BillingCustomerUpdateWithoutBrandInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutBillingCustomersNestedInput
+  company?: Prisma.BillingCompanyUpdateOneWithoutCustomersNestedInput
+}
+
+export type BillingCustomerUncheckedUpdateWithoutBrandInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BillingCustomerUncheckedUpdateManyWithoutBrandInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BillingCustomerCreateManyCompanyInput = {
+  id?: string
+  brandId?: string | null
+  name: string
+  details: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BillingCustomerUpdateWithoutCompanyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutBillingCustomersNestedInput
+  brand?: Prisma.BrandUpdateOneWithoutBillingCustomersNestedInput
+}
+
+export type BillingCustomerUncheckedUpdateWithoutCompanyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BillingCustomerUncheckedUpdateManyWithoutCompanyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  brandId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   details?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -466,61 +776,85 @@ export type BillingCustomerUncheckedUpdateManyWithoutWorkspaceInput = {
 export type BillingCustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workspaceId?: boolean
+  companyId?: boolean
+  brandId?: boolean
   name?: boolean
   details?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
+  company?: boolean | Prisma.BillingCustomer$companyArgs<ExtArgs>
+  brand?: boolean | Prisma.BillingCustomer$brandArgs<ExtArgs>
 }, ExtArgs["result"]["billingCustomer"]>
 
 export type BillingCustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workspaceId?: boolean
+  companyId?: boolean
+  brandId?: boolean
   name?: boolean
   details?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
+  company?: boolean | Prisma.BillingCustomer$companyArgs<ExtArgs>
+  brand?: boolean | Prisma.BillingCustomer$brandArgs<ExtArgs>
 }, ExtArgs["result"]["billingCustomer"]>
 
 export type BillingCustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workspaceId?: boolean
+  companyId?: boolean
+  brandId?: boolean
   name?: boolean
   details?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
+  company?: boolean | Prisma.BillingCustomer$companyArgs<ExtArgs>
+  brand?: boolean | Prisma.BillingCustomer$brandArgs<ExtArgs>
 }, ExtArgs["result"]["billingCustomer"]>
 
 export type BillingCustomerSelectScalar = {
   id?: boolean
   workspaceId?: boolean
+  companyId?: boolean
+  brandId?: boolean
   name?: boolean
   details?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BillingCustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "name" | "details" | "createdAt" | "updatedAt", ExtArgs["result"]["billingCustomer"]>
+export type BillingCustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workspaceId" | "companyId" | "brandId" | "name" | "details" | "createdAt" | "updatedAt", ExtArgs["result"]["billingCustomer"]>
 export type BillingCustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
+  company?: boolean | Prisma.BillingCustomer$companyArgs<ExtArgs>
+  brand?: boolean | Prisma.BillingCustomer$brandArgs<ExtArgs>
 }
 export type BillingCustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
+  company?: boolean | Prisma.BillingCustomer$companyArgs<ExtArgs>
+  brand?: boolean | Prisma.BillingCustomer$brandArgs<ExtArgs>
 }
 export type BillingCustomerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
+  company?: boolean | Prisma.BillingCustomer$companyArgs<ExtArgs>
+  brand?: boolean | Prisma.BillingCustomer$brandArgs<ExtArgs>
 }
 
 export type $BillingCustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BillingCustomer"
   objects: {
     workspace: Prisma.$WorkspacePayload<ExtArgs>
+    company: Prisma.$BillingCompanyPayload<ExtArgs> | null
+    brand: Prisma.$BrandPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     workspaceId: string
+    companyId: string | null
+    brandId: string | null
     name: string
     details: runtime.JsonValue
     createdAt: Date
@@ -920,6 +1254,8 @@ readonly fields: BillingCustomerFieldRefs;
 export interface Prisma__BillingCustomerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   workspace<T extends Prisma.WorkspaceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkspaceDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkspaceClient<runtime.Types.Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  company<T extends Prisma.BillingCustomer$companyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BillingCustomer$companyArgs<ExtArgs>>): Prisma.Prisma__BillingCompanyClient<runtime.Types.Result.GetResult<Prisma.$BillingCompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  brand<T extends Prisma.BillingCustomer$brandArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BillingCustomer$brandArgs<ExtArgs>>): Prisma.Prisma__BrandClient<runtime.Types.Result.GetResult<Prisma.$BrandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -951,6 +1287,8 @@ export interface Prisma__BillingCustomerClient<T, Null = never, ExtArgs extends 
 export interface BillingCustomerFieldRefs {
   readonly id: Prisma.FieldRef<"BillingCustomer", 'String'>
   readonly workspaceId: Prisma.FieldRef<"BillingCustomer", 'String'>
+  readonly companyId: Prisma.FieldRef<"BillingCustomer", 'String'>
+  readonly brandId: Prisma.FieldRef<"BillingCustomer", 'String'>
   readonly name: Prisma.FieldRef<"BillingCustomer", 'String'>
   readonly details: Prisma.FieldRef<"BillingCustomer", 'Json'>
   readonly createdAt: Prisma.FieldRef<"BillingCustomer", 'DateTime'>
@@ -1353,6 +1691,44 @@ export type BillingCustomerDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many BillingCustomers to delete.
    */
   limit?: number
+}
+
+/**
+ * BillingCustomer.company
+ */
+export type BillingCustomer$companyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BillingCompany
+   */
+  select?: Prisma.BillingCompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BillingCompany
+   */
+  omit?: Prisma.BillingCompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BillingCompanyInclude<ExtArgs> | null
+  where?: Prisma.BillingCompanyWhereInput
+}
+
+/**
+ * BillingCustomer.brand
+ */
+export type BillingCustomer$brandArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Brand
+   */
+  select?: Prisma.BrandSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Brand
+   */
+  omit?: Prisma.BrandOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BrandInclude<ExtArgs> | null
+  where?: Prisma.BrandWhereInput
 }
 
 /**

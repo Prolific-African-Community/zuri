@@ -1,4 +1,6 @@
 import { billingWorkspace } from "@/lib/billing/access";
+import { brandWhere, companyWhere, documentWhere } from "@/lib/billing/scope";
+import { selectBillingWorkspace } from "./actions";
 import { getPrisma } from "@/lib/prisma";
 import { Page, PageHeader, EmptyState, Section } from "@/components/ui/layout";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -24,19 +26,19 @@ export default async function BillingPage({
     db = getPrisma();
   const [brands, companies] = await Promise.all([
     db.brand.findMany({
-      where: { workspaceId: w.id },
+      where: brandWhere(w),
       select: { id: true, name: true },
       orderBy: { name: "asc" },
     }),
     db.billingCompany.findMany({
-      where: { workspaceId: w.id },
+      where: companyWhere(w),
       select: { id: true, name: true },
       orderBy: { name: "asc" },
     }),
   ]);
   const docs = await db.billingDocument.findMany({
     where: {
-      workspaceId: w.id,
+      AND: documentWhere(w),
       ...(p.brand ? { brandId: p.brand } : {}),
       ...(p.company ? { companyId: p.company } : {}),
       ...(p.type && ["INVOICE", "QUOTE"].includes(p.type)
@@ -88,6 +90,14 @@ export default async function BillingPage({
         }
       />
       <Section>
+        {w.workspaces.length > 1 && (
+          <form action={selectBillingWorkspace} className="mb-6 flex items-end gap-3">
+            <Select label="Espace de facturation" name="workspace" defaultValue={w.id}>
+              {w.workspaces.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
+            </Select>
+            <Button type="submit" variant="secondary">Changer d’espace</Button>
+          </form>
+        )}
         <form className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Select label="Brand" name="brand" defaultValue={p.brand ?? ""}>
             <option value="">Toutes les marques</option>

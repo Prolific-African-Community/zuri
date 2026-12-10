@@ -87,6 +87,7 @@ model Brand {
   salesCampaigns     SalesCampaign[]
   prospects          Prospect[]
   billingDocuments BillingDocument[]
+  billingCustomers BillingCustomer[]
 
   @@unique([id, workspaceId])
 
@@ -1168,6 +1169,7 @@ model BillingCompany {
   updatedAt   DateTime          @updatedAt
   workspace   Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
   documents   BillingDocument[]
+  customers   BillingCustomer[]
 
   @@unique([id, workspaceId])
   @@index([workspaceId])
@@ -1176,13 +1178,36 @@ model BillingCompany {
 model BillingCustomer {
   id          String    @id @default(cuid())
   workspaceId String
+  companyId   String?
+  brandId     String?
   name        String
   details     Json
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  company     BillingCompany? @relation(fields: [companyId, workspaceId], references: [id, workspaceId], onDelete: Restrict)
+  brand       Brand? @relation(fields: [brandId, workspaceId], references: [id, workspaceId], onDelete: Restrict)
 
   @@index([workspaceId])
+  @@index([companyId, workspaceId])
+  @@index([brandId, workspaceId])
+}
+
+model AccessUser {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  admin            Boolean   @default(false)
+  companyIds       String[]  @default([])
+  brandIds         String[]  @default([])
+  modules          String[]  @default([])
+  expiresAt        DateTime?
+  disabledAt       DateTime?
+  activatedAt      DateTime?
+  sessionVersion   Int       @default(0)
+  challengeHash    String?
+  challengeUntil   DateTime?
+  challengeSentAt  DateTime?
+  createdAt        DateTime  @default(now())
 }
 
 model BillingDocument {

@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import {
   addContact,
   addEvidence,
@@ -172,6 +173,7 @@ export default async function ProspectPage({
   params,
   searchParams,
 }: PageProps<"/dashboard/sales/prospects/[id]">) {
+  await requireSession();
   const { id } = await params;
   const query = await searchParams;
   const tabParam = Array.isArray(query.tab) ? query.tab[0] : query.tab;

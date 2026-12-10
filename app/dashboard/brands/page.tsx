@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import { BrandForm } from "@/components/brand-form";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Page, PageHeader, Panel, Section } from "@/components/ui/layout";
@@ -9,6 +10,7 @@ export const metadata = { title: "Brands" };
 export const dynamic = "force-dynamic";
 
 export default async function BrandsPage() {
+  await requireSession();
   const brands = await getPrisma().brand.findMany({
     orderBy: { createdAt: "asc" },
     include: { workspace: { select: { name: true } } },

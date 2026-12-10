@@ -1,3 +1,4 @@
+import { requireSession } from "@/lib/session";
 import {
   GoogleAdsStatus,
   GoogleSearchConsole,
@@ -226,6 +227,7 @@ function RecommendationRow({ item }: { item: Recommendation }) {
 export default async function SearchPage({
   searchParams,
 }: PageProps<"/dashboard/search">) {
+  await requireSession();
   const params = await searchParams;
   const prisma = getPrisma();
 
