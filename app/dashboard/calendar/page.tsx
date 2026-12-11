@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { unscheduleContentAsset } from "@/app/dashboard/content/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,13 +35,13 @@ function weekStart(date: Date) {
 }
 
 export default async function CalendarPage() {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const assets = await getPrisma().contentAsset.findMany({
-    where: { scheduledAt: { not: null }, archivedAt: null },
+    where: { brandId: brandIds, scheduledAt: { not: null }, archivedAt: null },
     orderBy: { scheduledAt: "asc" },
     include: {
       brand: { select: { name: true } },
-      visualAsset: { select: { type: true, imageUrl: true } },
+      visualAsset: { select: { brandId: true, imageUrl: true } },
     },
   });
 
@@ -117,7 +117,7 @@ export default async function CalendarPage() {
                                 {asset.brand.name} ·{" "}
                                 {asset.channel.toLowerCase()} ·{" "}
                                 {asset.status.toLowerCase()}
-                                {asset.visualAsset?.imageUrl ? " · visual" : ""}
+                                {asset.visualAsset?.imageUrl && (!brandIds || asset.visualAsset.brandId === asset.brandId) ? " · visual" : ""}
                               </p>
 
                               <form

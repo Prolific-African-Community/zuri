@@ -73,31 +73,29 @@ function NavRow({
   );
 }
 
-function NavList({ admin, billing, onNavigate }: { admin: boolean; billing: boolean; onNavigate?: () => void }) {
+type Access = { admin: boolean; marketing: boolean; sales: boolean; billing: boolean };
+
+function NavList({ access, onNavigate }: { access: Access; onNavigate?: () => void }) {
   const pathname = usePathname();
-  const groups = admin ? navigation : navigation
-    .map((group) => ({ ...group, items: group.items.filter((item) => billing && item.href === "/dashboard/billing") }))
-    .filter((group) => group.items.length);
+  const marketing = access.admin ? navigation.marketing : navigation.marketing.filter((item) => item.href !== "/dashboard/ads");
+  const row = (item: NavItem) => <NavRow key={item.label} item={item} pathname={pathname} onNavigate={onNavigate} />;
 
   return (
-    <nav className="flex flex-col gap-6">
-      {groups.map((group, index) => (
-        <div key={group.label ?? index}>
-          {group.label ? (
-            <p className="type-label mb-2 px-2.5 text-ink-4">{group.label}</p>
-          ) : null}
-          <div className="flex flex-col gap-0.5">
-            {group.items.map((item) => (
-              <NavRow
-                key={item.label}
-                item={item}
-                pathname={pathname}
-                onNavigate={onNavigate}
-              />
-            ))}
-          </div>
-        </div>
-      ))}
+    <nav aria-label="Navigation principale" className="flex flex-col gap-1">
+      {row(navigation.overview)}
+      {(access.admin || access.marketing) && (
+        <details key={String(marketing.some((item) => isActive(pathname, item.href)))} open={marketing.some((item) => isActive(pathname, item.href))} className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-2.5 py-2 text-[0.8125rem] text-ink-2 hover:bg-sunken [&::-webkit-details-marker]:hidden">
+            Marketing
+            <span aria-hidden className="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <div className="ml-3 border-l border-line pl-2">{marketing.map(row)}</div>
+        </details>
+      )}
+      {(access.admin || access.sales) && row(navigation.sales)}
+      {access.billing && row(navigation.billing)}
+      {access.admin && row(navigation.brands)}
+      {access.admin && row(navigation.admin)}
     </nav>
   );
 }
@@ -122,7 +120,7 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-export function DashboardSidebar({ admin, billing }: { admin: boolean; billing: boolean }) {
+export function DashboardSidebar({ access }: { access: Access }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -166,7 +164,7 @@ export function DashboardSidebar({ admin, billing }: { admin: boolean; billing: 
             id="zuri-mobile-nav"
             className="absolute inset-x-0 top-[57px] max-h-[calc(100svh-57px)] animate-rise overflow-y-auto border-b border-line bg-canvas px-4 pt-4 pb-6 shadow-[0_24px_64px_-24px_rgba(12,12,17,0.28)]"
           >
-            <NavList admin={admin} billing={billing} onNavigate={() => setOpen(false)} />
+            <NavList access={access} onNavigate={() => setOpen(false)} />
             <form action={logout} className="mt-4 border-t border-line pt-4">
               <button
                 type="submit"
@@ -182,13 +180,13 @@ export function DashboardSidebar({ admin, billing }: { admin: boolean; billing: 
       {/* Desktop rail */}
       <aside className="sticky top-0 hidden h-svh w-[248px] shrink-0 flex-col border-r border-line bg-subtle px-4 py-6 lg:flex">
         <Link
-          href="/"
+          href="/dashboard"
           className="rounded-md px-2.5 transition-opacity duration-200 hover:opacity-75"
         >
           <ZuriLogo size={26} tagline="Growth OS" priority />
         </Link>
         <div className="mt-9 min-h-0 flex-1 overflow-y-auto">
-          <NavList admin={admin} billing={billing} />
+          <NavList access={access} />
         </div>
         <form action={logout} className="mt-4 border-t border-line pt-4">
           <button

@@ -1,6 +1,6 @@
 "use server";
 
-import { requireSession } from "@/lib/session";
+import { requireSession, requireBrandScope } from "@/lib/session";
 
 import { resetReview } from "@/app/dashboard/content/review-actions";
 import { parseLinks, parseTags } from "@/lib/article";
@@ -98,7 +98,7 @@ export async function restoreContentAsset(assetId: string) {
 
 /** Assigning and moving a date share this action; the form supplies both. */
 export async function scheduleContentAsset(assetId: string, formData: FormData) {
-  await requireSession();
+  const brandId = await requireBrandScope("marketing");
 
   const raw = String(formData.get("scheduledAt") ?? "").trim();
   if (!raw) throw new Error("Pick a date and time.");
@@ -107,17 +107,17 @@ export async function scheduleContentAsset(assetId: string, formData: FormData) 
   if (Number.isNaN(scheduledAt.getTime())) throw new Error("Invalid date.");
 
   await getPrisma().contentAsset.update({
-    where: { id: assetId },
+    where: { id: assetId, brandId },
     data: { scheduledAt },
   });
   refresh(assetId);
 }
 
 export async function unscheduleContentAsset(assetId: string) {
-  await requireSession();
+  const brandId = await requireBrandScope("marketing");
 
   await getPrisma().contentAsset.update({
-    where: { id: assetId },
+    where: { id: assetId, brandId },
     data: { scheduledAt: null },
   });
   refresh(assetId);

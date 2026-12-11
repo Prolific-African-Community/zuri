@@ -13,6 +13,7 @@ export async function manageAccess(form: FormData) {
   const id = String(form.get("id") ?? "");
   const field = (name: string) => String(form.get(name) ?? "").trim();
   let message: string;
+  let selected = id;
   try {
     switch (command) {
       case "company":
@@ -20,13 +21,17 @@ export async function manageAccess(form: FormData) {
         message = "Société et marque de facturation créées.";
         break;
       case "save":
-        await saveAccessUser(form);
+        selected = (await saveAccessUser(form))?.id ?? id;
         message = "Accès enregistré.";
         break;
       case "disable":
       case "enable":
         await setAccessDisabled(id, command === "disable");
         message = command === "disable" ? "Accès révoqué." : "Accès réactivé.";
+        break;
+      case "revoke":
+        await setAccessDisabled(id);
+        message = "Sessions révoquées. Le compte peut demander un nouveau code.";
         break;
       case "invite": {
         const user = await getPrisma().accessUser.findUnique({ where: { id }, select: { email: true } });
@@ -44,5 +49,7 @@ export async function manageAccess(form: FormData) {
       ? error.message
       : "Opération indisponible. Vérifiez la configuration ou réessayez.";
   }
-  redirect(`/dashboard/admin?message=${encodeURIComponent(message)}`);
+  const params = new URLSearchParams({ message });
+  if (selected) params.set("user", selected);
+  redirect(`/dashboard/admin?${params}${selected ? "#utilisateur" : ""}`);
 }

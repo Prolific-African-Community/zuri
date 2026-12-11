@@ -1,4 +1,6 @@
-import { requireSession } from "@/lib/session";
+import { requireIdentity, scopedBrands } from "@/lib/session";
+import { billingAllowed } from "@/lib/access-accounts";
+import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Page, PageHeader, Section, Stat } from "@/components/ui/layout";
 import { cn } from "@/lib/cn";
@@ -28,7 +30,25 @@ function readParam(value: string | string[] | undefined) {
 export default async function DashboardPage({
   searchParams,
 }: PageProps<"/dashboard">) {
-  await requireSession();
+  const session = await requireIdentity();
+  if (!session.admin) {
+    const links = [
+      { allowed: scopedBrands(session, "marketing")?.length, href: "/dashboard/capture", label: "Marketing" },
+      { allowed: scopedBrands(session, "sales")?.length, href: "/dashboard/sales", label: "Sales" },
+      { allowed: billingAllowed(session), href: "/dashboard/billing", label: "Facturation" },
+    ].filter(({ allowed }) => allowed);
+    return (
+      <Page>
+        <PageHeader title="Overview" />
+        <Section>
+          <div className="flex flex-wrap gap-3">
+            {links.map(({ href, label }) => <ButtonLink key={href} href={href}>{label}</ButtonLink>)}
+            {!links.length && <p className="type-meta">Aucun module accessible pour ce compte.</p>}
+          </div>
+        </Section>
+      </Page>
+    );
+  }
   const params = await searchParams;
   const prisma = getPrisma();
 

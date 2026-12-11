@@ -54,7 +54,7 @@ export async function login(
   const raw = String(formData.get("from") ?? "");
   // Only ever follow an in-app path, never an attacker-supplied absolute URL.
   const destination = account && !account.admin
-    ? "/dashboard/billing"
+    ? "/dashboard"
     : /^\/dashboard(?:\/[a-zA-Z0-9_/-]*)?$/.test(raw) ? raw : "/dashboard";
   redirect(destination);
 }

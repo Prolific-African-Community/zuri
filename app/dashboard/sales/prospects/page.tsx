@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { ProspectTable } from "@/components/sales/prospect-table";
 import { SalesNav } from "@/components/sales/sales-ui";
 import { CONTACTABILITY_LEVELS } from "@/lib/contactability";
@@ -71,7 +71,7 @@ function read(value: string | string[] | undefined) {
 export default async function ProspectsPage({
   searchParams,
 }: PageProps<"/dashboard/sales/prospects">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
   const params = await searchParams;
   const brandId = read(params.brand);
   const campaignId = read(params.campaign);
@@ -87,8 +87,7 @@ export default async function ProspectsPage({
   const maturityWhere = scoreWhere(maturity);
 
   const where: Prisma.ProspectWhereInput = {
-    ...(brandId ? { brandId } : {}),
-    ...(campaignId ? { campaignId } : {}),
+    AND: [{ brandId: brandIds, campaign: { brandId: brandIds } }, { brandId, campaignId }],
     ...(status && (PROSPECT_STATUSES as readonly string[]).includes(status)
       ? { status: status as (typeof PROSPECT_STATUSES)[number] }
       : {}),
@@ -98,16 +97,16 @@ export default async function ProspectsPage({
   };
 
   const [brands, campaigns, countries, rows] = await Promise.all([
-    prisma.brand.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
+    prisma.brand.findMany({ where: { id: brandIds }, orderBy: { name: "asc" }, select: { id: true, name: true } }),
     prisma.salesCampaign.findMany({
       // Only campaigns of the selected brand are offered, so the two filters
       // can never contradict each other.
-      where: brandId ? { brandId } : {},
+      where: { AND: [{ brandId }, { brandId: brandIds }] },
       orderBy: { name: "asc" },
       select: { id: true, name: true },
     }),
     prisma.prospect.findMany({
-      where: { country: { not: null }, ...(brandId ? { brandId } : {}) },
+      where: { AND: [{ brandId, country: { not: null } }, { brandId: brandIds, campaign: { brandId: brandIds } }] },
       distinct: ["country"],
       select: { country: true },
       orderBy: { country: "asc" },

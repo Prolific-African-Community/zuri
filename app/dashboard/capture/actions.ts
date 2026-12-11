@@ -1,6 +1,6 @@
 "use server";
 
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 
 import { ObservationStatus } from "@/lib/generated/prisma/enums";
 import { getPrisma } from "@/lib/prisma";
@@ -22,11 +22,17 @@ function brandId(formData: FormData) {
   return value;
 }
 
+function targetBrand(form: FormData, allowed: { in: string[] } | undefined) {
+  const id = brandId(form);
+  if (allowed && !allowed.in.includes(id)) throw new Error("Brand inaccessible.");
+  return id;
+}
+
 export async function createObservation(formData: FormData) {
-  await requireSession();
+  const allowed = await requireBrandScope("marketing");
 
   await getPrisma().observation.create({
-    data: { brandId: brandId(formData), content: content(formData) },
+    data: { brandId: targetBrand(formData, allowed), content: content(formData) },
   });
   refresh();
 }
@@ -35,7 +41,7 @@ export async function updateObservation(
   observationId: string,
   formData: FormData,
 ) {
-  await requireSession();
+  const allowed = await requireBrandScope("marketing");
 
   const rawStatus = String(formData.get("status") ?? ObservationStatus.NEW);
   if (!Object.values(ObservationStatus).includes(rawStatus as ObservationStatus)) {
@@ -43,9 +49,9 @@ export async function updateObservation(
   }
 
   await getPrisma().observation.update({
-    where: { id: observationId },
+    where: { id: observationId, brandId: allowed },
     data: {
-      brandId: brandId(formData),
+      brandId: targetBrand(formData, allowed),
       content: content(formData),
       status: rawStatus as ObservationStatus,
     },
@@ -57,30 +63,26 @@ export async function setObservationStatus(
   observationId: string,
   status: ObservationStatus,
 ) {
-  await requireSession();
+  const allowed = await requireBrandScope("marketing");
 
   await getPrisma().observation.update({
-    where: { id: observationId },
+    where: { id: observationId, brandId: allowed },
     data: { status },
   });
   refresh();
 }
 
 export async function archiveObservation(observationId: string) {
-  await requireSession();
-
   await setObservationStatus(observationId, ObservationStatus.ARCHIVED);
 }
 
 export async function restoreObservation(observationId: string) {
-  await requireSession();
-
   await setObservationStatus(observationId, ObservationStatus.NEW);
 }
 
 export async function deleteObservation(observationId: string) {
-  await requireSession();
+  const allowed = await requireBrandScope("marketing");
 
-  await getPrisma().observation.delete({ where: { id: observationId } });
+  await getPrisma().observation.delete({ where: { id: observationId, brandId: allowed } });
   refresh();
 }

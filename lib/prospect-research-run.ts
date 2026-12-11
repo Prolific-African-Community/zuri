@@ -263,7 +263,7 @@ function balancedPool(ordered: Candidate[]) {
   return ordered.filter((candidate) => chosen.has(candidate));
 }
 
-export async function executeResearchRun(runId: string) {
+export async function executeResearchRun(runId: string, restricted = false) {
   const prisma = getPrisma();
   const run = await prisma.salesResearchRun.findUnique({
     where: { id: runId },
@@ -307,7 +307,7 @@ export async function executeResearchRun(runId: string) {
     };
 
     const existing = await prisma.prospect.findMany({
-      where: { brandId: campaign.brandId },
+      where: { brandId: campaign.brandId, ...(restricted && { campaign: { brandId: campaign.brandId } }) },
       select: { id: true, name: true, country: true, city: true, website: true, normalizedDomain: true, companyPhone: true, fitExplanation: true, campaignId: true },
     });
 

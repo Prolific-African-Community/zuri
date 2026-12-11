@@ -26,7 +26,7 @@ import {
   readInt,
   readText,
 } from "@/lib/sales";
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -72,11 +72,11 @@ function campaignData(formData: FormData) {
 }
 
 export async function createCampaign(formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const brandId = readText(formData, "brandId");
   if (!brandId) throw new Error("Pick the brand this campaign sells for.");
-  const brand = await getPrisma().brand.findUnique({ where: { id: brandId } });
+  const brand = await getPrisma().brand.findUnique({ where: { id: brandId, AND: { id: brandIds } } });
   if (!brand) throw new Error("Brand not found.");
 
   const campaign = await getPrisma().salesCampaign.create({
@@ -88,10 +88,10 @@ export async function createCampaign(formData: FormData) {
 
 /** The Brand is never editable: moving a campaign would move its prospects. */
 export async function updateCampaign(campaignId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   await getPrisma().salesCampaign.update({
-    where: { id: campaignId },
+    where: { id: campaignId, brandId: brandIds },
     data: campaignData(formData),
   });
   refreshCampaign(campaignId);
@@ -101,22 +101,20 @@ export async function setCampaignStatus(
   campaignId: string,
   status: SalesCampaignStatus,
 ) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   await getPrisma().salesCampaign.update({
-    where: { id: campaignId },
+    where: { id: campaignId, brandId: brandIds },
     data: { status },
   });
   refreshCampaign(campaignId);
 }
 
 export async function archiveCampaign(campaignId: string) {
-  await requireSession();
   await setCampaignStatus(campaignId, SalesCampaignStatus.ARCHIVED);
 }
 
 export async function restoreCampaign(campaignId: string) {
-  await requireSession();
   await setCampaignStatus(campaignId, SalesCampaignStatus.ACTIVE);
 }
 
@@ -154,13 +152,13 @@ function prospectData(formData: FormData) {
 
 /** The Brand comes from the campaign, never from the form. */
 export async function createProspect(formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const campaignId = readText(formData, "campaignId");
   if (!campaignId) throw new Error("Pick a campaign.");
 
   const prisma = getPrisma();
-  const campaign = await prisma.salesCampaign.findUnique({ where: { id: campaignId } });
+  const campaign = await prisma.salesCampaign.findUnique({ where: { id: campaignId, brandId: brandIds } });
   if (!campaign) throw new Error("Campaign not found.");
   if (campaign.status === SalesCampaignStatus.ARCHIVED) {
     throw new Error("This campaign is archived. Restore it before adding prospects.");
@@ -178,14 +176,14 @@ export async function createProspect(formData: FormData) {
 }
 
 export async function updateProspect(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const data = prospectData(formData);
-  const before = await getPrisma().prospect.findUnique({ where: { id: prospectId }, select: { companyPhone: true } });
+  const before = await getPrisma().prospect.findUnique({ where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } }, select: { companyPhone: true } });
   // A phone typed by hand is recorded as such; an unchanged one keeps its web provenance.
   const phoneChanged = (before?.companyPhone ?? null) !== (data.companyPhone ?? null);
   const prospect = await getPrisma().prospect.update({
-    where: { id: prospectId },
+    where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } },
     data: phoneChanged
       ? { ...data, companyPhoneSource: data.companyPhone ? "MANUAL" : null, companyPhoneSourceUrl: null }
       : data,
@@ -194,7 +192,7 @@ export async function updateProspect(prospectId: string, formData: FormData) {
 }
 
 export async function updateDigitalMaturity(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const score = readInt(formData, "digitalMaturityScore");
   if (score !== null && (score < 0 || score > 100)) {
@@ -202,7 +200,7 @@ export async function updateDigitalMaturity(prospectId: string, formData: FormDa
   }
 
   const prospect = await getPrisma().prospect.update({
-    where: { id: prospectId },
+    where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } },
     data: {
       digitalMaturityScore: score,
       detectedTools: parseList(formData.get("detectedTools")),
@@ -219,7 +217,7 @@ export async function updateDigitalMaturity(prospectId: string, formData: FormDa
 }
 
 export async function updateQualification(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const fitScore = readInt(formData, "fitScore");
   if (fitScore !== null && (fitScore < 0 || fitScore > 100)) {
@@ -228,7 +226,7 @@ export async function updateQualification(prospectId: string, formData: FormData
   const explanation = readText(formData, "fitExplanation");
 
   const prospect = await getPrisma().prospect.update({
-    where: { id: prospectId },
+    where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } },
     data: {
       fitScore,
       fitConfidence: readEnum(formData, "fitConfidence", CONFIDENCES, SalesConfidence.LOW),
@@ -242,10 +240,10 @@ export async function updateQualification(prospectId: string, formData: FormData
 
 /** Pipeline status and the next step, changed together or apart. */
 export async function updatePipeline(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const prospect = await getPrisma().prospect.update({
-    where: { id: prospectId },
+    where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } },
     data: {
       status: readEnum(formData, "status", PROSPECT_STATUSES, ProspectStatus.DISCOVERED),
       nextAction: readText(formData, "nextAction"),
@@ -260,11 +258,11 @@ export async function updatePipeline(prospectId: string, formData: FormData) {
  * disqualified, never erased.
  */
 export async function deleteProspect(prospectId: string) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const prisma = getPrisma();
   const prospect = await prisma.prospect.findUnique({
-    where: { id: prospectId },
+    where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } },
     select: { campaignId: true, _count: { select: { interactions: true } } },
   });
   if (!prospect) throw new Error("Prospect not found.");
@@ -274,7 +272,7 @@ export async function deleteProspect(prospectId: string) {
     );
   }
 
-  await prisma.prospect.delete({ where: { id: prospectId } });
+  await prisma.prospect.delete({ where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } } });
   refreshCampaign(prospect.campaignId);
   redirect(`/dashboard/sales/campaigns/${prospect.campaignId}`);
 }
@@ -301,9 +299,9 @@ function evidenceData(formData: FormData) {
   };
 }
 
-async function prospectRef(prospectId: string) {
+async function prospectRef(prospectId: string, brandIds: { in: string[] } | undefined) {
   const prospect = await getPrisma().prospect.findUnique({
-    where: { id: prospectId },
+    where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } },
     select: { id: true, campaignId: true },
   });
   if (!prospect) throw new Error("Prospect not found.");
@@ -311,9 +309,9 @@ async function prospectRef(prospectId: string) {
 }
 
 export async function addEvidence(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   await getPrisma().prospectEvidence.create({
     data: { prospectId: prospect.id, ...evidenceData(formData) },
   });
@@ -326,9 +324,9 @@ export async function updateEvidence(
   evidenceId: string,
   formData: FormData,
 ) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   const { count } = await getPrisma().prospectEvidence.updateMany({
     where: { id: evidenceId, prospectId: prospect.id },
     data: evidenceData(formData),
@@ -338,9 +336,9 @@ export async function updateEvidence(
 }
 
 export async function removeEvidence(prospectId: string, evidenceId: string) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   await getPrisma().prospectEvidence.deleteMany({
     where: { id: evidenceId, prospectId: prospect.id },
   });
@@ -378,9 +376,9 @@ function contactData(formData: FormData) {
 }
 
 export async function addContact(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   const prisma = getPrisma();
   // The first contact on a prospect is its primary one until told otherwise.
   const existing = await prisma.prospectContact.count({ where: { prospectId } });
@@ -395,9 +393,9 @@ export async function updateContact(
   contactId: string,
   formData: FormData,
 ) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   const { count } = await getPrisma().prospectContact.updateMany({
     where: { id: contactId, prospectId: prospect.id },
     data: contactData(formData),
@@ -408,9 +406,9 @@ export async function updateContact(
 
 /** Interactions that named this contact keep their note; the link is cleared. */
 export async function removeContact(prospectId: string, contactId: string) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   await getPrisma().prospectContact.deleteMany({
     where: { id: contactId, prospectId: prospect.id },
   });
@@ -418,9 +416,9 @@ export async function removeContact(prospectId: string, contactId: string) {
 }
 
 export async function setPrimaryContact(prospectId: string, contactId: string) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
-  const prospect = await prospectRef(prospectId);
+  const prospect = await prospectRef(prospectId, brandIds);
   const prisma = getPrisma();
   await prisma.$transaction([
     prisma.prospectContact.updateMany({
@@ -444,13 +442,13 @@ export async function setPrimaryContact(prospectId: string, contactId: string) {
  * correctly even after the status changes again.
  */
 export async function addInteraction(prospectId: string, formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const rawNote = readText(formData, "rawNote");
   if (!rawNote) throw new Error("Write what happened.");
 
   const prisma = getPrisma();
-  const prospect = await prisma.prospect.findUnique({ where: { id: prospectId } });
+  const prospect = await prisma.prospect.findUnique({ where: { id: prospectId, brandId: brandIds, campaign: { brandId: brandIds } } });
   if (!prospect) throw new Error("Prospect not found.");
 
   const contactId = readText(formData, "contactId");
@@ -485,7 +483,7 @@ export async function addInteraction(prospectId: string, formData: FormData) {
       },
     }),
     prisma.prospect.update({
-      where: { id: prospect.id },
+      where: { id: prospect.id, brandId: brandIds, campaign: { brandId: brandIds } },
       data: {
         ...(resultingStatus ? { status: resultingStatus } : {}),
         // A note to self is not contact with the company.

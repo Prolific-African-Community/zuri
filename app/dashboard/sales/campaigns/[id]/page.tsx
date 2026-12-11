@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import {
   archiveCampaign,
   createProspect,
@@ -43,14 +43,15 @@ export const maxDuration = 300;
 export default async function CampaignPage({
   params,
 }: PageProps<"/dashboard/sales/campaigns/[id]">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
   const { id } = await params;
 
   const campaign = await getPrisma().salesCampaign.findUnique({
-    where: { id },
+    where: { id, brandId: brandIds },
     include: {
       brand: { select: { name: true } },
       prospects: {
+        where: { brandId: brandIds },
         orderBy: [{ fitScore: { sort: "desc", nulls: "last" } }, { createdAt: "desc" }],
         include: SALES_VIEW_INCLUDE,
       },
@@ -66,6 +67,7 @@ export default async function CampaignPage({
     orderBy: { startedAt: "desc" },
     include: {
       prospects: {
+        where: { brandId: brandIds, campaign: { brandId: brandIds } },
         orderBy: [{ fitScore: { sort: "desc", nulls: "last" } }],
         include: SALES_VIEW_INCLUDE,
       },
@@ -77,7 +79,7 @@ export default async function CampaignPage({
   // A run that never finished is shown as failed rather than spinning forever.
   const runStale = lastRun ? isRunStale(lastRun) : false;
   const running = lastRun?.status === "RUNNING" && !runStale;
-  const runSummary = (lastRun?.summary ?? {}) as {
+  const runSummary = ((!brandIds && lastRun?.summary) || {}) as {
     candidates?: {
       domain: string;
       name: string | null;
@@ -158,7 +160,7 @@ export default async function CampaignPage({
               {runStale ? "The run stopped before finishing." : lastRun.stage}
             </span>
           </div>
-          {lastRun.error ? <p className="type-meta mt-2 text-ink-2">{lastRun.error}</p> : null}
+          {!brandIds && lastRun.error ? <p className="type-meta mt-2 text-ink-2">{lastRun.error}</p> : null}
           {lastRun.status === "DEGRADED" ? (
             <p className="type-body mt-3 max-w-3xl rounded-lg border border-line-strong bg-subtle px-4 py-3 text-ink">
               Some discovery searches failed. Saved prospects remain individually validated, but campaign

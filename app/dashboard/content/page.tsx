@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { ContentRow, type ContentRowData } from "@/components/content/content-row";
 import { EmptyState, Page, PageHeader, Section } from "@/components/ui/layout";
 import { TabNav, type TabItem } from "@/components/ui/tab-nav";
@@ -124,11 +124,12 @@ function Chips({
 export default async function ContentPage({
   searchParams,
 }: PageProps<"/dashboard/content">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const params = await searchParams;
   const prisma = getPrisma();
 
   const brands = await prisma.brand.findMany({
+    where: { id: brandIds },
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });
@@ -151,8 +152,12 @@ export default async function ContentPage({
 
   const assets = await prisma.contentAsset.findMany({
     where: {
-      ...(brand === "all" ? {} : { brandId: brand }),
+      ...(brand === "all" ? { brandId: brandIds } : { brandId: brand }),
       ...(status === "all" ? {} : { status: status as ContentStatus }),
+      ...(brandIds && { AND: [
+        { OR: [{ opportunityId: null }, { opportunity: { brandId: brandIds } }] },
+        { OR: [{ visualAsset: null }, { visualAsset: { brandId: brandIds } }] },
+      ] }),
       ...(channel === "all" ? {} : { channel: channel as ContentChannel }),
     },
     orderBy: { createdAt: "desc" },

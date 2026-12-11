@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import {
   GoogleAdsStatus,
   GoogleSearchConsole,
@@ -227,11 +227,12 @@ function RecommendationRow({ item }: { item: Recommendation }) {
 export default async function SearchPage({
   searchParams,
 }: PageProps<"/dashboard/search">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const params = await searchParams;
   const prisma = getPrisma();
 
   const brands = await prisma.brand.findMany({
+    where: { id: brandIds },
     orderBy: { name: "asc" },
     select: {
       id: true,
@@ -245,7 +246,7 @@ export default async function SearchPage({
   const selected =
     brands.find((brand) => brand.id === brandParam) ?? brands[0] ?? null;
 
-  const connection = await getConnection();
+  const connection = brandIds ? null : await getConnection();
 
   const [pages, keywords, opportunities, syncs] = selected
     ? await Promise.all([
@@ -257,7 +258,7 @@ export default async function SearchPage({
           where: { brandId: selected.id },
           orderBy: [{ priorityScore: "desc" }, { keyword: "asc" }],
           include: {
-            serpCompetitors: { orderBy: { position: "asc" }, take: 10 },
+            serpCompetitors: { where: { brandId: brandIds }, orderBy: { position: "asc" }, take: 10 },
           },
         }),
         prisma.opportunity.findMany({
@@ -269,10 +270,10 @@ export default async function SearchPage({
           orderBy: [{ score: "desc" }, { createdAt: "desc" }],
           include: {
             seoBrief: { select: { id: true } },
-            contentAssets: { select: { type: true } },
+            contentAssets: { where: { brandId: brandIds }, select: { type: true } },
           },
         }),
-        prisma.searchConsoleSync.findMany({
+        brandIds ? [] : prisma.searchConsoleSync.findMany({
           where: { brandId: selected.id },
           orderBy: { startDate: "desc" },
           take: 2,
@@ -401,7 +402,7 @@ export default async function SearchPage({
           </Section>
 
           {/* 1b - Actual search performance -------------------------------- */}
-          <Section title="Actual search performance" hint="Google Search Console">
+          {!brandIds && <Section title="Actual search performance" hint="Google Search Console">
             <div className="mb-6">
               <GoogleSearchConsole
                 brandId={selected.id}
@@ -547,7 +548,7 @@ export default async function SearchPage({
                 }
               />
             )}
-          </Section>
+          </Section>}
 
           {/* 2 - Priority keywords ----------------------------------------- */}
           <Section

@@ -1,6 +1,6 @@
 "use server";
 
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 
 import { generateGrowthWeek } from "@/lib/openai";
 import { getPrisma } from "@/lib/prisma";
@@ -16,7 +16,7 @@ export async function generateGrowthWeekAction(
   _prevState: WeekState,
   formData: FormData,
 ): Promise<WeekState> {
-  await requireSession();
+  const scope = await requireBrandScope("marketing");
 
   const brandId = String(formData.get("brandId") ?? "").trim();
   if (!brandId) return { status: "error", message: "Pick a brand first." };
@@ -24,7 +24,7 @@ export async function generateGrowthWeekAction(
   try {
     const prisma = getPrisma();
     const brand = await prisma.brand.findUnique({
-      where: { id: brandId },
+      where: { id: brandId, AND: { id: scope } },
       include: {
         profile: true,
         opportunities: {
@@ -32,8 +32,8 @@ export async function generateGrowthWeekAction(
           orderBy: [{ score: "desc" }, { createdAt: "desc" }],
           take: 30,
           include: {
-            seoBrief: { select: { id: true } },
-            contentAssets: { select: { type: true } },
+            seoBrief: { select: { id: true, brandId: true } },
+            contentAssets: { where: scope ? { brandId } : undefined, select: { type: true } },
           },
         },
         contentAssets: {
@@ -75,7 +75,7 @@ export async function generateGrowthWeekAction(
         score: opportunity.score,
         actionType: opportunity.actionType,
         targetKeyword: opportunity.targetKeyword,
-        hasSeoBrief: Boolean(opportunity.seoBrief),
+        hasSeoBrief: Boolean(opportunity.seoBrief && (!scope || opportunity.seoBrief.brandId === brandId)),
         hasSeoContent: opportunity.contentAssets.some(
           (asset) => asset.type === "SEO_CONTENT",
         ),
@@ -113,8 +113,8 @@ export async function generateGrowthWeekAction(
         channel: item.channel,
         reason: item.reason,
         priority: item.priority,
-        opportunityId: item.opportunityId || null,
-        contentAssetId: item.contentAssetId || null,
+        opportunityId: brand.opportunities.some(({ id }) => id === item.opportunityId) ? item.opportunityId : null,
+        contentAssetId: brand.contentAssets.some(({ id }) => id === item.contentAssetId) ? item.contentAssetId : null,
       })),
     });
 

@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -44,11 +44,12 @@ function readParam(value: string | string[] | undefined) {
 export default async function CapturePage({
   searchParams,
 }: PageProps<"/dashboard/capture">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const params = await searchParams;
   const prisma = getPrisma();
 
   const brands = await prisma.brand.findMany({
+    where: { id: brandIds },
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });
@@ -66,7 +67,7 @@ export default async function CapturePage({
   const observations = brands.length
     ? await prisma.observation.findMany({
         where: {
-          ...(brandFilter === "all" ? {} : { brandId: brandFilter }),
+          ...(brandFilter === "all" ? { brandId: brandIds } : { brandId: brandFilter }),
           ...(statusFilter === "all"
             ? {}
             : { status: statusFilter as ObservationStatus }),

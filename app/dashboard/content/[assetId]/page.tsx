@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import {
   approveContentAsset,
   archiveContentAsset,
@@ -34,10 +34,13 @@ export const dynamic = "force-dynamic";
 export default async function ContentAssetPage({
   params,
 }: PageProps<"/dashboard/content/[assetId]">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const { assetId } = await params;
   const asset = await getPrisma().contentAsset.findUnique({
-    where: { id: assetId },
+    where: { id: assetId, brandId: brandIds, ...(brandIds && { AND: [
+      { OR: [{ opportunityId: null }, { opportunity: { brandId: brandIds } }] },
+      { OR: [{ visualAsset: null }, { visualAsset: { brandId: brandIds } }] },
+    ] }) },
     include: {
       brand: true,
       opportunity: { select: { id: true, title: true } },

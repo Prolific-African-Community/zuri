@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import {
   approveAction,
   dismissAction,
@@ -179,11 +179,12 @@ function Chips({
 export default async function ActionsPage({
   searchParams,
 }: PageProps<"/dashboard/actions">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const params = await searchParams;
   const prisma = getPrisma();
 
   const brands = await prisma.brand.findMany({
+    where: { id: brandIds },
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });
@@ -203,9 +204,10 @@ export default async function ActionsPage({
 
   const actions = await prisma.proposedAction.findMany({
     where: {
-      ...(brand === "all" ? {} : { brandId: brand }),
+      ...(brand === "all" ? { brandId: brandIds } : { brandId: brand }),
       ...(type === "all" ? {} : { type: type as ActionType }),
       status: status as ActionStatus,
+      ...(brandIds && { OR: [{ opportunityId: null }, { opportunity: { brandId: brandIds, OR: [{ seoBrief: null }, { seoBrief: { brandId: brandIds } }] } }] }),
     },
     orderBy: { createdAt: "desc" },
     include: {
@@ -247,8 +249,9 @@ export default async function ActionsPage({
   const grouped = await prisma.proposedAction.groupBy({
     by: ["status"],
     where: {
-      ...(brand === "all" ? {} : { brandId: brand }),
+      ...(brand === "all" ? { brandId: brandIds } : { brandId: brand }),
       ...(type === "all" ? {} : { type: type as ActionType }),
+      ...(brandIds && { OR: [{ opportunityId: null }, { opportunity: { brandId: brandIds, OR: [{ seoBrief: null }, { seoBrief: { brandId: brandIds } }] } }] }),
     },
     _count: { _all: true },
   });

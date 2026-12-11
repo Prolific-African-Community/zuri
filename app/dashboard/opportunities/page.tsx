@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { ProposeAction } from "@/components/actions/propose-action";
 import { MetaIdeas } from "@/components/content/meta-ideas";
 import { GenerateArticle } from "@/components/opportunities/generate-article";
@@ -184,11 +184,12 @@ function Fields({
 export default async function OpportunitiesPage({
   searchParams,
 }: PageProps<"/dashboard/opportunities">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const params = await searchParams;
   const prisma = getPrisma();
 
   const brands = await prisma.brand.findMany({
+    where: { id: brandIds },
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });
@@ -206,7 +207,8 @@ export default async function OpportunitiesPage({
   const opportunities = brands.length
     ? await prisma.opportunity.findMany({
         where: {
-          ...(brandFilter === "all" ? {} : { brandId: brandFilter }),
+          ...(brandFilter === "all" ? { brandId: brandIds } : { brandId: brandFilter }),
+          ...(brandIds && { OR: [{ seoBrief: null }, { seoBrief: { brandId: brandIds } }] }),
           // "All" means active: archived opportunities are reached only
           // through the Archived status filter, never through a tab.
           ...(statusFilter === "all"
@@ -229,13 +231,14 @@ export default async function OpportunitiesPage({
               publishingMode: true,
             },
           },
-          _count: { select: { contentAssets: true } },
+          _count: { select: { contentAssets: { where: { brandId: brandIds } } } },
           seoBrief: true,
           proposedActions: {
-            where: { status: { in: ["PROPOSED", "APPROVED"] } },
+            where: { brandId: brandIds, status: { in: ["PROPOSED", "APPROVED"] } },
             select: { id: true },
           },
           contentAssets: {
+            where: brandIds ? { brandId: brandIds, OR: [{ visualAsset: null }, { visualAsset: { brandId: brandIds } }] } : undefined,
             orderBy: { createdAt: "desc" },
             include: { visualAsset: true, articleDraft: { select: { id: true } } },
           },

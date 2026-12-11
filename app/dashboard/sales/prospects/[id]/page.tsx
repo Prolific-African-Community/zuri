@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import {
   addContact,
   addEvidence,
@@ -173,7 +173,7 @@ export default async function ProspectPage({
   params,
   searchParams,
 }: PageProps<"/dashboard/sales/prospects/[id]">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
   const { id } = await params;
   const query = await searchParams;
   const tabParam = Array.isArray(query.tab) ? query.tab[0] : query.tab;
@@ -182,7 +182,7 @@ export default async function ProspectPage({
   const view: View = (VIEWS as readonly string[]).includes(viewParam ?? "") ? (viewParam as View) : "qualification";
 
   const prospect = await getPrisma().prospect.findUnique({
-    where: { id },
+    where: { id, brandId: brandIds, campaign: { brandId: brandIds } },
     include: {
       brand: { select: { name: true } },
       campaign: { select: { id: true, name: true, status: true } },
@@ -194,6 +194,7 @@ export default async function ProspectPage({
       interactions: {
         orderBy: { occurredAt: "desc" },
         include: { contact: true },
+        where: brandIds ? { OR: [{ contactId: null }, { contact: { prospectId: id } }] } : undefined,
       },
       intelligence: true,
     },
@@ -205,10 +206,10 @@ export default async function ProspectPage({
   const sales = salesView(prospect);
   const { contactability, qualification } = sales;
   const entry = contactability.entryPoint;
-  const scoringStale = await scoringIsStale(prospect.id);
+  const scoringStale = !brandIds && await scoringIsStale(prospect.id);
   const nextDateUnconfirmed =
     Boolean(prospect.nextAction) && !prospect.nextActionAt && dateNeedsConfirmation(prospect.nextAction);
-  const input = intelligence ? await loadIntelligenceInput(prospect.id) : null;
+  const input = intelligence && !brandIds ? await loadIntelligenceInput(prospect.id) : null;
   const stale = Boolean(
     intelligence && input && intelligenceFingerprint(input) !== intelligence.sourceFingerprint,
   );

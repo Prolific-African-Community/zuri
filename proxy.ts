@@ -16,10 +16,10 @@ export async function proxy(request: NextRequest) {
   const session = await readSessionToken(token);
   if (session) {
     const path = request.nextUrl.pathname;
-    if (session.admin || path === "/dashboard/billing" || path.startsWith("/dashboard/billing/"))
+    if (session.admin || ["/dashboard", "/dashboard/capture", "/dashboard/growth-week", "/dashboard/calendar", "/dashboard/opportunities", "/dashboard/actions", "/dashboard/content", "/dashboard/search"].includes(path) ||
+      path.startsWith("/dashboard/content/") || path === "/dashboard/sales" || path.startsWith("/dashboard/sales/") ||
+      path === "/dashboard/billing" || path.startsWith("/dashboard/billing/"))
       return NextResponse.next();
-    if (path === "/dashboard" && request.method === "GET")
-      return NextResponse.redirect(new URL("/dashboard/billing", request.url));
     return new NextResponse("Forbidden", { status: 403 });
   }
 

@@ -87,6 +87,91 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     const member = await saveAccessUser(memberForm);
     assert.ok(member);
     const [adminToken, memberToken] = await Promise.all([login(adminEmail, true), login(memberEmail)]);
+    async function moduleAccount(module: "marketing" | "sales") {
+      const email = `${module}-${suffix}@example.test`;
+      const form = new FormData();
+      form.set("email", email);
+      form.set(module, "on");
+      form.set("brand", vincent.brand.id);
+      const user = await saveAccessUser(form);
+      assert.ok(user);
+      return login(email);
+    }
+    const [marketingToken, salesToken] = await Promise.all([moduleAccount("marketing"), moduleAccount("sales")]);
+    await db.observation.createMany({ data: [
+      { brandId: vincent.brand.id, content: "Capture-autorisee-QA" },
+      { brandId: foreignBrand.id, content: "Capture-privee-QA" },
+    ] });
+    await db.salesCampaign.createMany({ data: [
+      { brandId: vincent.brand.id, name: "Campagne-autorisee-QA", offer: "Offre QA" },
+      { brandId: foreignBrand.id, name: "Campagne-privee-QA", offer: "Offre QA" },
+    ] });
+    const ownCampaign = await db.salesCampaign.findFirstOrThrow({ where: { brandId: vincent.brand.id } });
+    const foreignCampaign = await db.salesCampaign.findFirstOrThrow({ where: { brandId: foreignBrand.id } });
+    const foreignProspect = await db.prospect.create({ data: {
+      brandId: foreignBrand.id, campaignId: foreignCampaign.id, name: "Prospect-prive-QA",
+    } });
+    await db.prospect.createMany({ data: [
+      { brandId: vincent.brand.id, campaignId: ownCampaign.id, name: "Prospect-autorise-QA" },
+      { brandId: vincent.brand.id, campaignId: foreignCampaign.id, name: "Prospect-relation-croisee-QA" },
+    ] });
+    const foreignAsset = await db.contentAsset.create({ data: {
+      brandId: foreignBrand.id, title: "Contenu-prive-QA", content: "Contenu privé", scheduledAt: new Date(),
+    } });
+    await db.contentAsset.create({ data: {
+      brandId: vincent.brand.id, title: "Contenu-autorise-QA", content: "Contenu autorisé", scheduledAt: new Date(),
+    } });
+    for (const page of ["growth-week", "opportunities", "actions", "content", "search", "calendar"]) {
+      const response = await get(`/dashboard/${page}?brand=${foreignBrand.id}`, marketingToken);
+      assert.equal(response.status, 200, page);
+      const body = await response.text();
+      assert.doesNotMatch(body, /Contenu-prive-QA|Brand privée QA/);
+      if (page === "content" || page === "calendar") assert.match(body, /Contenu-autorise-QA/);
+      assert.ok([403, 404].includes((await get(`/dashboard/${page}`, memberToken)).status), page);
+    }
+    assert.equal((await get(`/dashboard/content/${foreignAsset.id}`, marketingToken)).status, 404);
+    const prospects = await get("/dashboard/sales/prospects", salesToken);
+    assert.equal(prospects.status, 200);
+    const prospectList = await prospects.text();
+    assert.match(prospectList, /Prospect-autorise-QA/);
+    assert.doesNotMatch(prospectList, /Prospect-prive-QA|Prospect-relation-croisee-QA/);
+    assert.equal((await get(`/dashboard/sales/prospects/${foreignProspect.id}`, salesToken)).status, 404);
+    assert.equal((await get(`/dashboard/sales/campaigns/${foreignCampaign.id}`, salesToken)).status, 404);
+    assert.equal((await get("/dashboard/ads", marketingToken)).status, 403);
+
+    const campaignsHtml = await (await get("/dashboard/sales/campaigns", salesToken)).text();
+    const creationForm = campaignsHtml.match(/<form[^>]*>[^]*?<\/form>/g)?.find((html) => html.includes("Create campaign"));
+    const creationAction = creationForm?.match(/name="(\$ACTION_ID_[a-f0-9]+)"/)?.[1];
+    assert.ok(creationAction);
+    const forbiddenWrite = new FormData();
+    forbiddenWrite.set(creationAction, "");
+    forbiddenWrite.set("brandId", foreignBrand.id);
+    forbiddenWrite.set("name", "Ecriture-interdite-QA");
+    forbiddenWrite.set("offer", "Offre QA");
+    const write = await fetch(origin + "/dashboard/sales/campaigns", {
+      method: "POST", headers: { origin: origin!, cookie: `zuri_session=${salesToken}` },
+      body: forbiddenWrite, redirect: "manual",
+    });
+    assert.ok(write.status >= 400);
+    assert.equal(await db.salesCampaign.count({ where: { name: "Ecriture-interdite-QA" } }), 0);
+    for (const [token, allowed, visible, hidden, denied] of [
+      [marketingToken, "/dashboard/capture?brand=" + foreignBrand.id, "Capture-autorisee-QA", "Capture-privee-QA", "/dashboard/sales/campaigns"],
+      [salesToken, "/dashboard/sales/campaigns", "Campagne-autorisee-QA", "Campagne-privee-QA", "/dashboard/capture"],
+    ]) {
+      const page = await get(allowed, token);
+      assert.equal(page.status, 200);
+      const body = await page.text();
+      assert.ok(body.includes(visible));
+      assert.ok(!body.includes(hidden));
+      for (const path of [denied, "/dashboard/billing", "/dashboard/admin", "/api/google/connect"]) {
+        assert.ok([403, 404].includes((await get(path, token)).status), path);
+      }
+      const overview = await get("/dashboard?brand=" + prolific.brand.id, token);
+      assert.equal(overview.status, 200);
+      assert.doesNotMatch(await overview.text(), /Prolific QA/);
+    }
+    assert.match(await (await get("/dashboard/capture", adminToken)).text(), /Capture-privee-QA/);
+    assert.match(await (await get("/dashboard/sales/campaigns", adminToken)).text(), /Campagne-privee-QA/);
     const [adminSession, memberSession] = await Promise.all([resolveSession(adminToken), resolveSession(memberToken)]);
     assert.equal(adminSession?.admin, true);
     assert.ok(memberSession?.kind === "personal" && !memberSession.admin && billingAllowed(memberSession));
@@ -157,14 +242,14 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     assert.doesNotMatch(await editor.text(), /Client historique privé QA/);
     assert.equal((await get(`/dashboard/billing/companies?company=${third.id}`, memberToken)).status, 404);
     for (const path of ["/dashboard/admin", "/dashboard/brands", "/dashboard/content", "/dashboard/sales", "/api/google/connect", "/api/google/callback"]) {
-      assert.equal((await get(path, memberToken)).status, 403, path);
+      assert.ok([403, 404].includes((await get(path, memberToken)).status), path);
     }
     assert.equal((await get("/dashboard/admin", adminToken)).status, 200);
     assert.equal((await get("/dashboard/brands", adminToken)).status, 200);
     assert.equal((await get(`/dashboard/billing/${proDoc.id}/pdf`, adminToken, prolific.workspace.id)).status, 200);
     assert.equal((await get("/dashboard", await createSessionToken())).status, 200);
 
-    const adminPage = await get("/dashboard/admin", adminToken);
+    const adminPage = await get(`/dashboard/admin?user=${member.id}`, adminToken);
     const adminAction = (await adminPage.text()).match(
       /name="(\$ACTION_ID_[a-f0-9]+)"[^>]*><label[^>]*>[\s\S]*?name="email"/g,
     )?.at(-1)?.match(/\$ACTION_ID_[a-f0-9]+/)?.[0];
@@ -193,10 +278,14 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     assert.equal(await resolveSession(memberToken), null);
 
     const newToken = await login(memberEmail);
+    await setAccessDisabled(member.id);
+    assert.equal(await resolveSession(newToken), null);
+    assert.equal((await db.accessUser.findUniqueOrThrow({ where: { id: member.id } })).disabledAt, null);
+    const afterRevocation = await login(memberEmail);
     memberForm.set("id", member.id);
     memberForm.delete("billing");
     await saveAccessUser(memberForm);
-    assert.equal(await resolveSession(newToken), null);
+    assert.equal(await resolveSession(afterRevocation), null);
     const noModuleToken = await login(memberEmail);
     assert.equal((await get("/dashboard/billing", noModuleToken)).status, 404);
     await db.accessUser.update({ where: { id: member.id }, data: { expiresAt: new Date(0) } });

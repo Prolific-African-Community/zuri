@@ -1,7 +1,6 @@
 import {
   ActionsIcon,
   AdsIcon,
-  AnalyticsIcon,
   BrandsIcon,
   CalendarIcon,
   CaptureIcon,
@@ -22,39 +21,20 @@ export type NavItem = {
   enabled: boolean;
 };
 
-export type NavGroup = {
-  label?: string;
-  items: NavItem[];
+export const navigation = {
+  overview: { label: "Overview", href: "/dashboard", icon: OverviewIcon, enabled: true },
+  marketing: [
+    { label: "Growth Week", href: "/dashboard/growth-week", icon: WeekIcon, enabled: true },
+    { label: "Capture", href: "/dashboard/capture", icon: CaptureIcon, enabled: true },
+    { label: "Opportunities", href: "/dashboard/opportunities", icon: OpportunitiesIcon, enabled: true },
+    { label: "Actions", href: "/dashboard/actions", icon: ActionsIcon, enabled: true },
+    { label: "Content", href: "/dashboard/content", icon: ContentIcon, enabled: true },
+    { label: "Search", href: "/dashboard/search", icon: SearchIcon, enabled: true },
+    { label: "Ads", href: "/dashboard/ads", icon: AdsIcon, enabled: true },
+    { label: "Calendar", href: "/dashboard/calendar", icon: CalendarIcon, enabled: true },
+  ],
+  sales: { label: "Sales", href: "/dashboard/sales", icon: SalesIcon, enabled: true },
+  billing: { label: "Facturation", href: "/dashboard/billing", icon: ContentIcon, enabled: true },
+  brands: { label: "Brands", href: "/dashboard/brands", icon: BrandsIcon, enabled: true },
+  admin: { label: "Admin", href: "/dashboard/admin", icon: SettingsIcon, enabled: true },
 };
-
-/**
- * Navigation is unchanged from Run 1 — same items, same order. Only the
- * presentation is new: a hairline splits the workspace surfaces from the
- * foundation ones.
- */
-export const navigation: NavGroup[] = [
-  {
-    items: [
-      { label: "Overview", href: "/dashboard", icon: OverviewIcon, enabled: true },
-      { label: "Growth Week", href: "/dashboard/growth-week", icon: WeekIcon, enabled: true },
-      { label: "Capture", href: "/dashboard/capture", icon: CaptureIcon, enabled: true },
-      { label: "Opportunities", href: "/dashboard/opportunities", icon: OpportunitiesIcon, enabled: true },
-      { label: "Actions", href: "/dashboard/actions", icon: ActionsIcon, enabled: true },
-      { label: "Content", href: "/dashboard/content", icon: ContentIcon, enabled: true },
-      { label: "Sales", href: "/dashboard/sales", icon: SalesIcon, enabled: true },
-      { label: "Facturation", href: "/dashboard/billing", icon: ContentIcon, enabled: true },
-      { label: "Search", href: "/dashboard/search", icon: SearchIcon, enabled: true },
-      { label: "Ads", href: "/dashboard/ads", icon: AdsIcon, enabled: true },
-      { label: "Calendar", href: "/dashboard/calendar", icon: CalendarIcon, enabled: true },
-      { label: "Analytics", icon: AnalyticsIcon, enabled: false },
-    ],
-  },
-  {
-    label: "Foundation",
-    items: [
-      { label: "Brands", href: "/dashboard/brands", icon: BrandsIcon, enabled: true },
-      { label: "Admin", href: "/dashboard/admin", icon: SettingsIcon, enabled: true },
-      { label: "Settings", icon: SettingsIcon, enabled: false },
-    ],
-  },
-];

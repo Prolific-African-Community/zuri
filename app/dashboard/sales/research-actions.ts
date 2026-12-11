@@ -2,7 +2,7 @@
 
 import { getPrisma } from "@/lib/prisma";
 import { STALE_RUN_MS, executeResearchRun } from "@/lib/prospect-research-run";
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
@@ -19,7 +19,7 @@ export async function startProspectResearch(
   _prevState: ResearchState,
   formData: FormData,
 ): Promise<ResearchState> {
-  await requireSession();
+  const brandIds = await requireBrandScope("sales");
 
   const requested = Number.parseInt(String(formData.get("requestedCount") ?? "10"), 10);
   if (!Number.isFinite(requested) || requested < 1 || requested > MAX_REQUESTED) {
@@ -29,7 +29,7 @@ export async function startProspectResearch(
   const industry = String(formData.get("industry") ?? "").trim() || null;
 
   const prisma = getPrisma();
-  const campaign = await prisma.salesCampaign.findUnique({ where: { id: campaignId } });
+  const campaign = await prisma.salesCampaign.findUnique({ where: { id: campaignId, brandId: brandIds } });
   if (!campaign) return { status: "error", message: "Campaign not found." };
   if (campaign.status === "ARCHIVED") {
     return { status: "error", message: "This campaign is archived. Restore it first." };
@@ -67,7 +67,7 @@ export async function startProspectResearch(
   });
 
   after(async () => {
-    await executeResearchRun(run.id);
+    await executeResearchRun(run.id, Boolean(brandIds));
     revalidatePath(`/dashboard/sales/campaigns/${campaignId}`);
     revalidatePath("/dashboard/sales/prospects");
   });

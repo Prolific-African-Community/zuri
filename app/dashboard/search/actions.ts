@@ -1,6 +1,6 @@
 "use server";
 
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 
 import { crawlSite } from "@/lib/crawler";
 import {
@@ -25,7 +25,7 @@ export async function crawlBrandWebsite(
   _prevState: CrawlState,
   formData: FormData,
 ): Promise<CrawlState> {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
   const brandId = String(formData.get("brandId") ?? "").trim();
   if (!brandId) return { status: "error", message: "Pick a brand first." };
@@ -33,7 +33,7 @@ export async function crawlBrandWebsite(
   try {
     const prisma = getPrisma();
     const brand = await prisma.brand.findUnique({
-      where: { id: brandId },
+      where: { id: brandId, AND: { id: brandIds } },
       select: { websiteUrl: true },
     });
     if (!brand) return { status: "error", message: "Brand not found." };
@@ -88,7 +88,7 @@ export async function discoverKeywords(
   _prevState: CrawlState,
   formData: FormData,
 ): Promise<CrawlState> {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
   const brandId = String(formData.get("brandId") ?? "").trim();
   if (!brandId) return { status: "error", message: "Pick a brand first." };
@@ -96,7 +96,7 @@ export async function discoverKeywords(
   try {
     const prisma = getPrisma();
     const brand = await prisma.brand.findUnique({
-      where: { id: brandId },
+      where: { id: brandId, AND: { id: brandIds } },
       include: {
         profile: true,
         websitePages: { orderBy: { url: "asc" }, take: 50 },
@@ -183,7 +183,7 @@ export async function discoverKeywords(
       // 4. Live SERP for each kept keyword, replacing the previous snapshot.
       // Skip keywords with no measurable demand — the SERP call is billed.
       const serp = item.searchVolume ? await fetchSerp(item.keyword) : [];
-      await prisma.serpCompetitor.deleteMany({ where: { keywordId: keyword.id } });
+      await prisma.serpCompetitor.deleteMany({ where: { keywordId: keyword.id, brandId: brandIds } });
       if (serp.length) {
         const checkedAt = new Date();
         await prisma.serpCompetitor.createMany({
@@ -226,7 +226,7 @@ export async function generateSeoOpportunitiesAction(
   _prevState: CrawlState,
   formData: FormData,
 ): Promise<CrawlState> {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
   const brandId = String(formData.get("brandId") ?? "").trim();
   if (!brandId) return { status: "error", message: "Pick a brand first." };
@@ -234,14 +234,14 @@ export async function generateSeoOpportunitiesAction(
   try {
     const prisma = getPrisma();
     const brand = await prisma.brand.findUnique({
-      where: { id: brandId },
+      where: { id: brandId, AND: { id: brandIds } },
       include: {
         profile: true,
         websitePages: { orderBy: { url: "asc" }, take: 50 },
         competitors: { orderBy: { createdAt: "asc" } },
         keywords: {
           orderBy: { priorityScore: "desc" },
-          include: { serpCompetitors: { orderBy: { position: "asc" }, take: 10 } },
+          include: { serpCompetitors: { where: { brandId: brandIds }, orderBy: { position: "asc" }, take: 10 } },
         },
         opportunities: { select: { title: true } },
       },

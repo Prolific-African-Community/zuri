@@ -1,5 +1,6 @@
 import { getPrisma } from "@/lib/prisma";
-import { BILLING_MODULE, normalizeEmail, validEmail } from "@/lib/access-accounts";
+import { normalizeEmail, validEmail } from "@/lib/access-accounts";
+import { moduleLabels, type Module } from "@/lib/modules";
 import { parseCompany, requireValue } from "@/lib/billing/domain";
 
 export async function provisionBillingCompany(name: string, address: string, country: string, vatStatus: string, vatNumber: string) {
@@ -32,18 +33,14 @@ export async function saveAccessUser(form: FormData) {
   requireValue(id || validEmail(email), "Adresse e-mail invalide.");
   const companyIds = [...new Set(form.getAll("company").map(String))];
   const brandIds = [...new Set(form.getAll("brand").map(String))];
-  const modules = form.get("billing") === "on" ? [BILLING_MODULE] : [];
-  const until = String(form.get("expires") ?? "");
-  const expiresAt = until ? new Date(`${until}T23:59:59.999Z`) : null;
-  requireValue(!expiresAt || (/^\d{4}-\d{2}-\d{2}$/.test(until) &&
-    Number.isFinite(+expiresAt) && expiresAt.toISOString().slice(0, 10) === until), "Date de fin invalide.");
+  const modules = (Object.keys(moduleLabels) as Module[]).filter((module) => form.get(module) === "on");
   const db = getPrisma();
   const [companies, brands] = await Promise.all([
     db.billingCompany.count({ where: { id: { in: companyIds } } }),
     db.brand.count({ where: { id: { in: brandIds } } }),
   ]);
   requireValue(companies === companyIds.length && brands === brandIds.length, "Société ou marque inconnue.");
-  const data = { companyIds, brandIds, modules, expiresAt };
+  const data = { companyIds, brandIds, modules };
   if (!id) {
     return db.accessUser.create({
       data: { email, admin, ...(admin ? {} : data) },
@@ -58,11 +55,11 @@ export async function saveAccessUser(form: FormData) {
   return null;
 }
 
-export async function setAccessDisabled(id: string, disabled: boolean) {
+export async function setAccessDisabled(id: string, disabled?: boolean) {
   const result = await getPrisma().accessUser.updateMany({
     where: { id, admin: false },
     data: {
-      disabledAt: disabled ? new Date() : null,
+      ...(disabled === undefined ? {} : { disabledAt: disabled ? new Date() : null }),
       sessionVersion: { increment: 1 },
       challengeHash: null,
       challengeUntil: null,

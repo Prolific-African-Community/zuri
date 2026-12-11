@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session";
+import { requireBrandScope } from "@/lib/session";
 import { GenerateGrowthWeek } from "@/components/growth-week/generate-week";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -46,11 +46,12 @@ function toLocalInput(date: Date | null) {
 export default async function GrowthWeekPage({
   searchParams,
 }: PageProps<"/dashboard/growth-week">) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
   const params = await searchParams;
   const prisma = getPrisma();
 
   const brands = await prisma.brand.findMany({
+    where: { id: brandIds },
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });
@@ -68,6 +69,12 @@ export default async function GrowthWeekPage({
         where: { brandId_weekStart: { brandId: selected.id, weekStart: start } },
         include: {
           items: {
+            where: brandIds ? {
+              AND: [
+                { OR: [{ opportunityId: null }, { opportunity: { brandId: selected.id } }] },
+                { OR: [{ contentAssetId: null }, { contentAsset: { brandId: selected.id } }] },
+              ],
+            } : undefined,
             orderBy: { priority: "asc" },
             include: {
               opportunity: { select: { id: true, title: true, source: true } },

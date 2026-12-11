@@ -1,6 +1,6 @@
 "use server";
 
-import { requireSession } from "@/lib/session";
+import { requireSession, requireBrandScope } from "@/lib/session";
 
 import { OpportunitySource, OpportunityStatus } from "@/lib/generated/prisma/enums";
 import {
@@ -49,9 +49,11 @@ function opportunityData(formData: FormData) {
 }
 
 export async function createOpportunity(formData: FormData) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
-  await getPrisma().opportunity.create({ data: opportunityData(formData) });
+  const data = opportunityData(formData);
+  if (brandIds && !brandIds.in.includes(data.brandId)) throw new Error("Brand inaccessible.");
+  await getPrisma().opportunity.create({ data });
   refresh();
 }
 
@@ -59,30 +61,31 @@ export async function updateOpportunity(
   opportunityId: string,
   formData: FormData,
 ) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
+  const data = opportunityData(formData);
   await getPrisma().opportunity.update({
-    where: { id: opportunityId },
-    data: opportunityData(formData),
+    where: { id: opportunityId, brandId: brandIds ? data.brandId : undefined, AND: { brandId: brandIds } },
+    data,
   });
   refresh();
 }
 
 export async function archiveOpportunity(opportunityId: string) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
   await getPrisma().opportunity.update({
-    where: { id: opportunityId },
+    where: { id: opportunityId, brandId: brandIds },
     data: { status: OpportunityStatus.ARCHIVED },
   });
   refresh();
 }
 
 export async function restoreOpportunity(opportunityId: string) {
-  await requireSession();
+  const brandIds = await requireBrandScope("marketing");
 
   await getPrisma().opportunity.update({
-    where: { id: opportunityId },
+    where: { id: opportunityId, brandId: brandIds },
     data: { status: OpportunityStatus.NEW },
   });
   refresh();
