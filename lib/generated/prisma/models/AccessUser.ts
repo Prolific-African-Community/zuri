@@ -28,10 +28,12 @@ export type AggregateAccessUser = {
 
 export type AccessUserAvgAggregateOutputType = {
   sessionVersion: number | null
+  passwordAttempts: number | null
 }
 
 export type AccessUserSumAggregateOutputType = {
   sessionVersion: number | null
+  passwordAttempts: number | null
 }
 
 export type AccessUserMinAggregateOutputType = {
@@ -45,6 +47,9 @@ export type AccessUserMinAggregateOutputType = {
   challengeHash: string | null
   challengeUntil: Date | null
   challengeSentAt: Date | null
+  passwordHash: string | null
+  passwordAttempts: number | null
+  passwordWindowEnd: Date | null
   createdAt: Date | null
 }
 
@@ -59,6 +64,9 @@ export type AccessUserMaxAggregateOutputType = {
   challengeHash: string | null
   challengeUntil: Date | null
   challengeSentAt: Date | null
+  passwordHash: string | null
+  passwordAttempts: number | null
+  passwordWindowEnd: Date | null
   createdAt: Date | null
 }
 
@@ -76,6 +84,9 @@ export type AccessUserCountAggregateOutputType = {
   challengeHash: number
   challengeUntil: number
   challengeSentAt: number
+  passwordHash: number
+  passwordAttempts: number
+  passwordWindowEnd: number
   createdAt: number
   _all: number
 }
@@ -83,10 +94,12 @@ export type AccessUserCountAggregateOutputType = {
 
 export type AccessUserAvgAggregateInputType = {
   sessionVersion?: true
+  passwordAttempts?: true
 }
 
 export type AccessUserSumAggregateInputType = {
   sessionVersion?: true
+  passwordAttempts?: true
 }
 
 export type AccessUserMinAggregateInputType = {
@@ -100,6 +113,9 @@ export type AccessUserMinAggregateInputType = {
   challengeHash?: true
   challengeUntil?: true
   challengeSentAt?: true
+  passwordHash?: true
+  passwordAttempts?: true
+  passwordWindowEnd?: true
   createdAt?: true
 }
 
@@ -114,6 +130,9 @@ export type AccessUserMaxAggregateInputType = {
   challengeHash?: true
   challengeUntil?: true
   challengeSentAt?: true
+  passwordHash?: true
+  passwordAttempts?: true
+  passwordWindowEnd?: true
   createdAt?: true
 }
 
@@ -131,6 +150,9 @@ export type AccessUserCountAggregateInputType = {
   challengeHash?: true
   challengeUntil?: true
   challengeSentAt?: true
+  passwordHash?: true
+  passwordAttempts?: true
+  passwordWindowEnd?: true
   createdAt?: true
   _all?: true
 }
@@ -235,6 +257,9 @@ export type AccessUserGroupByOutputType = {
   challengeHash: string | null
   challengeUntil: Date | null
   challengeSentAt: Date | null
+  passwordHash: string | null
+  passwordAttempts: number
+  passwordWindowEnd: Date | null
   createdAt: Date
   _count: AccessUserCountAggregateOutputType | null
   _avg: AccessUserAvgAggregateOutputType | null
@@ -275,6 +300,9 @@ export type AccessUserWhereInput = {
   challengeHash?: Prisma.StringNullableFilter<"AccessUser"> | string | null
   challengeUntil?: Prisma.DateTimeNullableFilter<"AccessUser"> | Date | string | null
   challengeSentAt?: Prisma.DateTimeNullableFilter<"AccessUser"> | Date | string | null
+  passwordHash?: Prisma.StringNullableFilter<"AccessUser"> | string | null
+  passwordAttempts?: Prisma.IntFilter<"AccessUser"> | number
+  passwordWindowEnd?: Prisma.DateTimeNullableFilter<"AccessUser"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AccessUser"> | Date | string
 }
 
@@ -292,6 +320,9 @@ export type AccessUserOrderByWithRelationInput = {
   challengeHash?: Prisma.SortOrderInput | Prisma.SortOrder
   challengeUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   challengeSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
+  passwordWindowEnd?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -312,6 +343,9 @@ export type AccessUserWhereUniqueInput = Prisma.AtLeast<{
   challengeHash?: Prisma.StringNullableFilter<"AccessUser"> | string | null
   challengeUntil?: Prisma.DateTimeNullableFilter<"AccessUser"> | Date | string | null
   challengeSentAt?: Prisma.DateTimeNullableFilter<"AccessUser"> | Date | string | null
+  passwordHash?: Prisma.StringNullableFilter<"AccessUser"> | string | null
+  passwordAttempts?: Prisma.IntFilter<"AccessUser"> | number
+  passwordWindowEnd?: Prisma.DateTimeNullableFilter<"AccessUser"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AccessUser"> | Date | string
 }, "id" | "email">
 
@@ -329,6 +363,9 @@ export type AccessUserOrderByWithAggregationInput = {
   challengeHash?: Prisma.SortOrderInput | Prisma.SortOrder
   challengeUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   challengeSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
+  passwordWindowEnd?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AccessUserCountOrderByAggregateInput
   _avg?: Prisma.AccessUserAvgOrderByAggregateInput
@@ -354,6 +391,9 @@ export type AccessUserScalarWhereWithAggregatesInput = {
   challengeHash?: Prisma.StringNullableWithAggregatesFilter<"AccessUser"> | string | null
   challengeUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"AccessUser"> | Date | string | null
   challengeSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AccessUser"> | Date | string | null
+  passwordHash?: Prisma.StringNullableWithAggregatesFilter<"AccessUser"> | string | null
+  passwordAttempts?: Prisma.IntWithAggregatesFilter<"AccessUser"> | number
+  passwordWindowEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"AccessUser"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AccessUser"> | Date | string
 }
 
@@ -371,6 +411,9 @@ export type AccessUserCreateInput = {
   challengeHash?: string | null
   challengeUntil?: Date | string | null
   challengeSentAt?: Date | string | null
+  passwordHash?: string | null
+  passwordAttempts?: number
+  passwordWindowEnd?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -388,6 +431,9 @@ export type AccessUserUncheckedCreateInput = {
   challengeHash?: string | null
   challengeUntil?: Date | string | null
   challengeSentAt?: Date | string | null
+  passwordHash?: string | null
+  passwordAttempts?: number
+  passwordWindowEnd?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -405,6 +451,9 @@ export type AccessUserUpdateInput = {
   challengeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   challengeUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   challengeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  passwordWindowEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -422,6 +471,9 @@ export type AccessUserUncheckedUpdateInput = {
   challengeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   challengeUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   challengeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  passwordWindowEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -439,6 +491,9 @@ export type AccessUserCreateManyInput = {
   challengeHash?: string | null
   challengeUntil?: Date | string | null
   challengeSentAt?: Date | string | null
+  passwordHash?: string | null
+  passwordAttempts?: number
+  passwordWindowEnd?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -456,6 +511,9 @@ export type AccessUserUpdateManyMutationInput = {
   challengeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   challengeUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   challengeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  passwordWindowEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -473,6 +531,9 @@ export type AccessUserUncheckedUpdateManyInput = {
   challengeHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   challengeUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   challengeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  passwordWindowEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -490,11 +551,15 @@ export type AccessUserCountOrderByAggregateInput = {
   challengeHash?: Prisma.SortOrder
   challengeUntil?: Prisma.SortOrder
   challengeSentAt?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
+  passwordWindowEnd?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type AccessUserAvgOrderByAggregateInput = {
   sessionVersion?: Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
 }
 
 export type AccessUserMaxOrderByAggregateInput = {
@@ -508,6 +573,9 @@ export type AccessUserMaxOrderByAggregateInput = {
   challengeHash?: Prisma.SortOrder
   challengeUntil?: Prisma.SortOrder
   challengeSentAt?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
+  passwordWindowEnd?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -522,11 +590,15 @@ export type AccessUserMinOrderByAggregateInput = {
   challengeHash?: Prisma.SortOrder
   challengeUntil?: Prisma.SortOrder
   challengeSentAt?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
+  passwordWindowEnd?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type AccessUserSumOrderByAggregateInput = {
   sessionVersion?: Prisma.SortOrder
+  passwordAttempts?: Prisma.SortOrder
 }
 
 export type AccessUserCreatecompanyIdsInput = {
@@ -572,6 +644,9 @@ export type AccessUserSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   challengeHash?: boolean
   challengeUntil?: boolean
   challengeSentAt?: boolean
+  passwordHash?: boolean
+  passwordAttempts?: boolean
+  passwordWindowEnd?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["accessUser"]>
 
@@ -589,6 +664,9 @@ export type AccessUserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   challengeHash?: boolean
   challengeUntil?: boolean
   challengeSentAt?: boolean
+  passwordHash?: boolean
+  passwordAttempts?: boolean
+  passwordWindowEnd?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["accessUser"]>
 
@@ -606,6 +684,9 @@ export type AccessUserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   challengeHash?: boolean
   challengeUntil?: boolean
   challengeSentAt?: boolean
+  passwordHash?: boolean
+  passwordAttempts?: boolean
+  passwordWindowEnd?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["accessUser"]>
 
@@ -623,10 +704,13 @@ export type AccessUserSelectScalar = {
   challengeHash?: boolean
   challengeUntil?: boolean
   challengeSentAt?: boolean
+  passwordHash?: boolean
+  passwordAttempts?: boolean
+  passwordWindowEnd?: boolean
   createdAt?: boolean
 }
 
-export type AccessUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "admin" | "companyIds" | "brandIds" | "modules" | "expiresAt" | "disabledAt" | "activatedAt" | "sessionVersion" | "challengeHash" | "challengeUntil" | "challengeSentAt" | "createdAt", ExtArgs["result"]["accessUser"]>
+export type AccessUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "admin" | "companyIds" | "brandIds" | "modules" | "expiresAt" | "disabledAt" | "activatedAt" | "sessionVersion" | "challengeHash" | "challengeUntil" | "challengeSentAt" | "passwordHash" | "passwordAttempts" | "passwordWindowEnd" | "createdAt", ExtArgs["result"]["accessUser"]>
 
 export type $AccessUserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AccessUser"
@@ -645,6 +729,9 @@ export type $AccessUserPayload<ExtArgs extends runtime.Types.Extensions.Internal
     challengeHash: string | null
     challengeUntil: Date | null
     challengeSentAt: Date | null
+    passwordHash: string | null
+    passwordAttempts: number
+    passwordWindowEnd: Date | null
     createdAt: Date
   }, ExtArgs["result"]["accessUser"]>
   composites: {}
@@ -1082,6 +1169,9 @@ export interface AccessUserFieldRefs {
   readonly challengeHash: Prisma.FieldRef<"AccessUser", 'String'>
   readonly challengeUntil: Prisma.FieldRef<"AccessUser", 'DateTime'>
   readonly challengeSentAt: Prisma.FieldRef<"AccessUser", 'DateTime'>
+  readonly passwordHash: Prisma.FieldRef<"AccessUser", 'String'>
+  readonly passwordAttempts: Prisma.FieldRef<"AccessUser", 'Int'>
+  readonly passwordWindowEnd: Prisma.FieldRef<"AccessUser", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"AccessUser", 'DateTime'>
 }
 

@@ -36,5 +36,6 @@ export const navigation = {
   sales: { label: "Sales", href: "/dashboard/sales", icon: SalesIcon, enabled: true },
   billing: { label: "Facturation", href: "/dashboard/billing", icon: ContentIcon, enabled: true },
   brands: { label: "Brands", href: "/dashboard/brands", icon: BrandsIcon, enabled: true },
+  account: { label: "Mon compte", href: "/dashboard/account", icon: SettingsIcon, enabled: true },
   admin: { label: "Admin", href: "/dashboard/admin", icon: SettingsIcon, enabled: true },
 };

@@ -1,6 +1,6 @@
 # Comptes et accès Zuri
 
-`/dashboard/admin` permet à l’administrateur de créer un compte, lui attribuer des sociétés, des Brands et des modules, puis envoyer le code d’activation depuis la fiche qui s’ouvre après la création. Les codes personnels expirent après 15 minutes et sont utilisables une fois. Les utilisateurs actifs peuvent demander un nouveau code depuis la page de connexion. Toute modification d’autorisations ou révocation invalide les sessions déjà émises. Les dates d’expiration existantes restent appliquées.
+`/dashboard/admin` permet à l’administrateur de créer un compte, lui attribuer des sociétés, des Brands et des modules, puis envoyer le code d’activation depuis la fiche qui s’ouvre après la création. Les codes personnels expirent après 15 minutes et sont utilisables une fois. Les comptes existants qui utilisent encore le code choisissent « Première connexion » pour définir leur mot de passe. Les autres utilisent « Mot de passe oublié ? » si nécessaire. Toute modification d’autorisations ou révocation invalide les sessions déjà émises. Les dates d’expiration existantes restent appliquées.
 
 ## Périmètres
 
@@ -13,10 +13,10 @@
 
 ## Activation en production
 
-1. Appliquer la migration additive `20261210120000_access_accounts` lors d’une intervention dédiée. Renseigner `BILLING_WORKSPACE_ID` avec le workspace Prolific pour conserver son espace par défaut.
-2. Configurer `AUTH_PRIMARY_ADMIN_EMAIL`, `AUTH_APP_URL`, `AUTH_EMAIL_FROM` et `RESEND_API_KEY` avec un domaine d’envoi vérifié. Conserver `AUTH_SECRET` et l’accès historique pendant la transition.
-3. Via l’accès historique, créer le compte à l’adresse `AUTH_PRIMARY_ADMIN_EMAIL`. Envoyer son code, ouvrir une nouvelle session personnelle et vérifier l’accès à Admin, aux données Prolific et à Facturation.
-4. Après cette validation, définir `AUTH_DISABLE_SHARED=1` et retirer le mot de passe partagé. Ce réglage invalide aussi les anciens cookies.
+1. Appliquer la migration additive `20261211120000_access_passwords` et déployer avec `AUTH_DISABLE_SHARED` désactivé. Conserver `AUTH_SECRET` et les paramètres Resend existants. Utiliser Node.js 24 avec Argon2id sur les environnements qui partagent la base. Le moteur utilise scrypt lorsqu’Argon2id natif est indisponible.
+2. Sur le compte existant `jonathan@prolific.lu`, choisir « Première connexion », vérifier le code et définir un mot de passe personnel. Vérifier depuis une nouvelle session que la connexion par mot de passe ouvre Admin et Facturation Prolific ainsi que les Brands Prolific et Proliquid.
+3. Après cette validation explicite, définir `AUTH_DISABLE_SHARED=1`, retirer `AUTH_PASSWORD` et redéployer. Les anciennes sessions partagées sont refusées. Les sessions personnelles restent valides jusqu’à leur expiration ou révocation.
+4. Supprimer définitivement le code de compatibilité partagé une fois la transition confirmée.
 
 ## Test local
 

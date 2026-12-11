@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import sharp from "sharp";
 import { PDFDocument, PDFDict, PDFName } from "pdf-lib";
-import { billingAllowed, redeemAccessCode, resolveSession, sendAccessCode } from "../../lib/access-accounts";
+import { billingAllowed, changePersonalPassword, completePassword, redeemAccessCode, resolveSession, sendAccessCode, signInWithPassword } from "../../lib/access-accounts";
 import { provisionBillingCompany, saveAccessUser, setAccessDisabled } from "../../lib/admin-access";
 import { createSessionToken } from "../../lib/auth";
 import { saveCompanyForm } from "../../lib/billing/company-logo";
@@ -33,7 +33,22 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     return fetch(origin + path, { headers: { cookie }, redirect: "manual" });
   }
 
+  const password = "Local fictitious test password!";
+  async function submit(base: string, values: Record<string, string>, cookie?: string) {
+    const page = await fetch(origin + base, { headers: cookie ? { cookie } : {} });
+    const form = new FormData();
+    for (const [, name, value] of (await page.text()).split("</form>")[0].matchAll(/name="(\$ACTION[^"]+)"(?: value="([^"]*)")?/g))
+      form.set(name, (value ?? "").replaceAll("&quot;", '"').replaceAll("&amp;", "&"));
+    assert.ok([...form.keys()].some((key) => key.startsWith("$ACTION_REF_")));
+    for (const [key, value] of Object.entries(values)) form.set(key, value);
+    return fetch(origin + base, {
+      method: "POST", headers: { origin: origin!, ...(cookie ? { cookie } : {}) },
+      body: form, redirect: "manual",
+    });
+  }
   async function login(email: string, viaHttp = false) {
+    const existing = await signInWithPassword(email, password);
+    if (existing) return createSessionToken(existing);
     let code = "";
     assert.equal(await sendAccessCode(email, async (recipient, value) => {
       assert.equal(recipient, email);
@@ -42,29 +57,28 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     assert.equal(await sendAccessCode(email, async () => assert.fail("duplicate email")), false);
     assert.equal(await redeemAccessCode("wrong@example.test", code), null);
     if (viaHttp) {
-      const loginPage = await fetch(origin + "/login");
-      const personalForm = (await loginPage.text()).split("</form>")[0];
-      const form = new FormData();
-      for (const [, name, value] of personalForm.matchAll(/name="(\$ACTION[^"]+)"(?: value="([^"]*)")?/g))
-        form.set(name, (value ?? "").replaceAll("&quot;", '"').replaceAll("&amp;", "&"));
-      assert.ok([...form.keys()].some((key) => key.startsWith("$ACTION_REF_")));
-      form.set("mode", "redeem");
-      form.set("email", email);
-      form.set("code", code);
-      const response = await fetch(origin + "/login", {
-        method: "POST", headers: { origin: origin! }, body: form, redirect: "manual",
-      });
-      assert.equal(response.status, 303);
-      assert.match(response.headers.get("location") ?? "", /\/dashboard$/);
-      const token = response.headers.get("set-cookie")?.match(/zuri_session=([^;]+)/)?.[1];
+      const verify = await submit("/login?flow=invitation", { mode: "redeem", email, code });
+      assert.equal(verify.status, 303);
+      assert.match(verify.headers.get("location") ?? "", /flow=password$/);
+      assert.doesNotMatch(verify.headers.get("set-cookie") ?? "", /zuri_session=/);
+      const grant = verify.headers.get("set-cookie")?.match(/zuri_password_grant=[^;,]+/)?.[0];
+      assert.ok(grant);
+      const setup = await submit("/login?flow=password", { mode: "complete", password, confirmation: password }, grant);
+      assert.equal(setup.status, 303);
+      const signedIn = await submit("/login", { mode: "password", email, password });
+      assert.equal(signedIn.status, 303);
+      const token = signedIn.headers.get("set-cookie")?.match(/zuri_session=([^;]+)/)?.[1];
       assert.ok(token);
       assert.equal(await redeemAccessCode(email, code), null);
       return decodeURIComponent(token);
     }
-    // Two redemptions in parallel can create just one session.
     const raced = await Promise.all([redeemAccessCode(email, code), redeemAccessCode(email, code)]);
     assert.equal(raced.filter(Boolean).length, 1);
-    return createSessionToken(raced.find((account) => account !== null)!);
+    const grant = raced.find((value) => value !== null)!;
+    const account = await completePassword(grant, password);
+    assert.ok(account);
+    assert.equal(await completePassword(grant, password), null);
+    return createSessionToken(account);
   }
 
   try {
@@ -172,6 +186,15 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     }
     assert.match(await (await get("/dashboard/capture", adminToken)).text(), /Capture-privee-QA/);
     assert.match(await (await get("/dashboard/sales/campaigns", adminToken)).text(), /Campagne-privee-QA/);
+    assert.equal(await signInWithPassword(adminEmail, "wrong password"), null);
+    assert.equal(await sendAccessCode(adminEmail, async () => assert.fail("active account invited")), false);
+    const originalLegacySetting = process.env.AUTH_DISABLE_SHARED;
+    const legacyToken = await createSessionToken();
+    process.env.AUTH_DISABLE_SHARED = "1";
+    assert.equal(await resolveSession(legacyToken), null);
+    assert.equal((await resolveSession(adminToken))?.admin, true);
+    if (originalLegacySetting === undefined) delete process.env.AUTH_DISABLE_SHARED;
+    else process.env.AUTH_DISABLE_SHARED = originalLegacySetting;
     const [adminSession, memberSession] = await Promise.all([resolveSession(adminToken), resolveSession(memberToken)]);
     assert.equal(adminSession?.admin, true);
     assert.ok(memberSession?.kind === "personal" && !memberSession.admin && billingAllowed(memberSession));
@@ -247,7 +270,14 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     assert.equal((await get("/dashboard/admin", adminToken)).status, 200);
     assert.equal((await get("/dashboard/brands", adminToken)).status, 200);
     assert.equal((await get(`/dashboard/billing/${proDoc.id}/pdf`, adminToken, prolific.workspace.id)).status, 200);
-    assert.equal((await get("/dashboard", await createSessionToken())).status, 200);
+    const sharedOff = process.env.AUTH_DISABLE_SHARED === "1";
+    assert.equal((await get("/dashboard", await createSessionToken())).status, sharedOff ? 307 : 200);
+    if (sharedOff) {
+      assert.doesNotMatch(await (await fetch(origin + "/login")).text(), /Accès administrateur historique/);
+      const refused = await submit("/login", { mode: "shared", password: process.env.AUTH_PASSWORD ?? "" });
+      assert.equal(refused.headers.get("set-cookie"), null);
+      assert.match(await refused.text(), /Mot de passe incorrect/);
+    }
 
     const adminPage = await get(`/dashboard/admin?user=${member.id}`, adminToken);
     const adminAction = (await adminPage.text()).match(
@@ -288,8 +318,27 @@ test("Comptes personnels, isolation Facturation et révocation sur le serveur Ne
     assert.equal(await resolveSession(afterRevocation), null);
     const noModuleToken = await login(memberEmail);
     assert.equal((await get("/dashboard/billing", noModuleToken)).status, 404);
-    await db.accessUser.update({ where: { id: member.id }, data: { expiresAt: new Date(0) } });
+    for (let attempt = 0; attempt < 5; attempt++)
+      assert.equal(await signInWithPassword(memberEmail, "invalid password"), null);
+    assert.equal(await signInWithPassword(memberEmail, password), null);
+    let resetCode = "";
+    assert.equal(await sendAccessCode(memberEmail, async (_, value) => { resetCode = value; }, "reset"), true);
+    const resetGrant = await redeemAccessCode(memberEmail, resetCode);
+    assert.ok(resetGrant);
+    const resetPassword = password + " reset";
+    const reset = await completePassword(resetGrant, resetPassword);
+    assert.ok(reset);
     assert.equal(await resolveSession(noModuleToken), null);
+    assert.equal(await signInWithPassword(memberEmail, password), null);
+    assert.ok(await signInWithPassword(memberEmail, resetPassword));
+    const resetToken = await createSessionToken(reset);
+    const changed = await changePersonalPassword(member.id, resetPassword, password);
+    assert.ok(changed);
+    assert.equal(await resolveSession(resetToken), null);
+    const changedToken = await createSessionToken(changed);
+    assert.ok(await resolveSession(changedToken));
+    await db.accessUser.update({ where: { id: member.id }, data: { expiresAt: new Date(0) } });
+    assert.equal(await resolveSession(changedToken), null);
     assert.equal(await sendAccessCode(memberEmail, async () => assert.fail("expired email")), false);
   } finally {
     await db.$disconnect();

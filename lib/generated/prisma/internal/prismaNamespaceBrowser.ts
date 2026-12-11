@@ -881,6 +881,9 @@ export const AccessUserScalarFieldEnum = {
   challengeHash: 'challengeHash',
   challengeUntil: 'challengeUntil',
   challengeSentAt: 'challengeSentAt',
+  passwordHash: 'passwordHash',
+  passwordAttempts: 'passwordAttempts',
+  passwordWindowEnd: 'passwordWindowEnd',
   createdAt: 'createdAt'
 } as const
 

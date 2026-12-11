@@ -73,7 +73,7 @@ function NavRow({
   );
 }
 
-type Access = { admin: boolean; marketing: boolean; sales: boolean; billing: boolean };
+type Access = { personal: boolean; admin: boolean; marketing: boolean; sales: boolean; billing: boolean };
 
 function NavList({ access, onNavigate }: { access: Access; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -96,6 +96,7 @@ function NavList({ access, onNavigate }: { access: Access; onNavigate?: () => vo
       {access.billing && row(navigation.billing)}
       {access.admin && row(navigation.brands)}
       {access.admin && row(navigation.admin)}
+      {access.personal && row(navigation.account)}
     </nav>
   );
 }

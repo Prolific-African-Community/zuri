@@ -15,7 +15,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/dashboard/
   const [{ message, user: selectedId }, users, companies, brands] = await Promise.all([
     searchParams,
     db.accessUser.findMany({
-      select: { id: true, email: true, admin: true, companyIds: true, brandIds: true, modules: true, activatedAt: true, disabledAt: true, expiresAt: true },
+      select: { id: true, email: true, admin: true, companyIds: true, brandIds: true, modules: true, activatedAt: true, passwordHash: true, disabledAt: true, expiresAt: true },
       orderBy: [{ admin: "desc" }, { email: "asc" }],
     }),
     db.billingCompany.findMany({ select: { id: true, name: true, workspace: { select: { name: true } } }, orderBy: { name: "asc" } }),
@@ -86,7 +86,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/dashboard/
           {selected.admin ? <p className="type-meta">Super Admin · accès complet</p> : userForm(selected)}
           <form action={manageAccess} className="flex flex-wrap gap-2">
             <input type="hidden" name="id" value={selected.id} />
-            {!selected.disabledAt && <Button type="submit" name="command" value="invite" variant="secondary">{selected.activatedAt ? "Envoyer un code de connexion" : "Envoyer ou renvoyer l’invitation"}</Button>}
+            {!selected.disabledAt && !selected.passwordHash && <Button type="submit" name="command" value="invite" variant="secondary">{selected.activatedAt ? "Envoyer un code de configuration" : "Envoyer ou renvoyer l’invitation"}</Button>}
             {!selected.admin && <>
               <Button type="submit" name="command" value={selected.disabledAt ? "enable" : "disable"} variant="secondary">
                 {selected.disabledAt ? "Réactiver le compte" : "Désactiver le compte"}

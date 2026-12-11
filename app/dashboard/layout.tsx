@@ -10,6 +10,7 @@ export default async function DashboardLayout({
     <div className="flex min-h-svh flex-col lg:flex-row">
       <DashboardSidebar access={{
         admin: session.admin,
+        personal: session.kind === "personal",
         marketing: Boolean(scopedBrands(session, "marketing")?.length),
         sales: Boolean(scopedBrands(session, "sales")?.length),
         billing: billingAllowed(session),

@@ -1207,6 +1207,9 @@ model AccessUser {
   challengeHash    String?
   challengeUntil   DateTime?
   challengeSentAt  DateTime?
+  passwordHash      String?
+  passwordAttempts  Int       @default(0)
+  passwordWindowEnd DateTime?
   createdAt        DateTime  @default(now())
 }
 
